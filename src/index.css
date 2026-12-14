@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #14130F;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline: 2px solid #FFB020;
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Blueprint drafting crosshair */
+.blueprint-cross {
+  position: relative;
+}
+.blueprint-cross::before,
+.blueprint-cross::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+  pointer-events: none;
+}
+.blueprint-cross::before {
+  width: 11px;
+  height: 1px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.blueprint-cross::after {
+  width: 1px;
+  height: 11px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes volumen-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: volumen-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation: none;
+  }
+}
+
+.text-outline-bone {
+  -webkit-text-stroke: 1px #EDE9E0;
+  color: transparent;
+}
+
+html:not(.dark) .text-outline-bone {
+  -webkit-text-stroke: 1px #14130F;
+  color: transparent;
+}
+
+.metric-giant {
+  font-size: clamp(72px, 11vw, 152px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}

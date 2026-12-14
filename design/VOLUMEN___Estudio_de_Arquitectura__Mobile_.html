@@ -1,0 +1,834 @@
+<!DOCTYPE html><html lang="es" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VOLUMEN — Estudio de Arquitectura (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="36f19eb1a2f349c6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber': '#FFB020',
+        'on-amber': '#14130F',
+        'graphite': '#14130F',
+        'bone': '#EDE9E0',
+        'accent': '#FFB020',
+        'on-accent': '#14130F',
+        'status-active': '#FFB020',
+        'light-primary': '#14130F',
+        'light-on-primary': '#EDE9E0',
+        'light-surface': '#EDE9E0',
+        'light-surface-container': '#E6E2D9',
+        'light-surface-container-high': '#CAC6BE',
+        'light-on-surface': '#14130F',
+        'light-on-surface-muted': '#605E57',
+        'light-outline': '#CAC6BE',
+        'light-outline-strong': '#605E57',
+        'dark-primary': '#FFB020',
+        'dark-on-primary': '#14130F',
+        'dark-surface': '#14130F',
+        'dark-surface-container': '#1D1C17',
+        'dark-surface-container-high': '#32302C',
+        'dark-on-surface': '#EDE9E0',
+        'dark-on-surface-muted': '#94908A',
+        'dark-outline': '#32302C',
+        'dark-outline-strong': '#494741',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'section': '112px',
+        'page-x': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['84px', { lineHeight: '0.92', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-lg': ['64px', { lineHeight: '0.95', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '1.1', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '240ms',
+        'image-reveal': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    details > summary::-webkit-details-marker { display: none; }
+    .blueprint-cross {
+      position: relative;
+    }
+    .blueprint-cross::before,
+    .blueprint-cross::after {
+      content: "";
+      position: absolute;
+      background-color: currentColor;
+      pointer-events: none;
+    }
+    .blueprint-cross::before {
+      width: 11px;
+      height: 1px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .blueprint-cross::after {
+      width: 1px;
+      height: 11px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes volumen-marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee-slow {
+      display: flex;
+      width: max-content;
+      animation: volumen-marquee 34s linear infinite;
+    }
+    .text-outline-bone {
+      -webkit-text-stroke: 1px #EDE9E0;
+      color: transparent;
+    }
+    html:not(.dark) .text-outline-bone {
+      -webkit-text-stroke: 1px #14130F;
+      color: transparent;
+    }
+    .wordmark-mobile {
+      font-size: 48px;
+      line-height: 0.78;
+      letter-spacing: -0.04em;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-amber selection:text-on-amber">
+
+  <div class="relative min-h-screen w-full overflow-x-hidden">
+
+    <!-- Visible 4-Column Hairline Grid Overlay (Mobile Blueprint) -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 px-md">
+      <div class="grid h-full grid-cols-4 gap-sm">
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Top Bar -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface dark:bg-dark-surface border-b border-light-outline-strong dark:border-dark-outline-strong">
+      <div class="px-md py-md flex items-center justify-between gap-sm">
+        <a href="#" class="inline-flex items-center gap-sm font-display text-title-md uppercase tracking-tight text-light-on-surface dark:text-dark-on-surface">
+          <span class="inline-block w-3 h-3 border-2 border-amber" aria-hidden="true"></span>
+          <span data-design-text-token="title-md">VOLUMEN</span>
+        </a>
+
+        <div class="flex items-center gap-sm">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar modo claro u oscuro" class="inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface p-sm border border-light-outline-strong dark:border-dark-outline-strong min-w-11 min-h-11">
+            <span id="theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <!-- Full-Screen Hamburger Menu Trigger -->
+          <button id="menu-open" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center gap-xs bg-amber text-on-amber px-md py-sm border border-amber font-label text-label-md uppercase min-h-11">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+            <span data-design-text-token="label-md">MENÚ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Screen Hamburger Menu Overlay -->
+    <div id="mobile-menu" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex flex-col justify-between p-md overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b border-light-outline-strong dark:border-dark-outline-strong pb-md mb-lg">
+          <div class="inline-flex items-center gap-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-sm py-xs">
+            <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">BUENOS AIRES 17:55 ART (UTC-3)</span>
+          </div>
+          <button id="menu-close" type="button" aria-label="Cerrar menú" class="inline-flex items-center gap-xs border border-light-outline-strong dark:border-dark-outline-strong px-md py-sm font-label text-label-md uppercase text-amber min-h-11">
+            <span data-design-text-token="label-md">[CERRAR ×]</span>
+          </button>
+        </div>
+
+        <nav aria-label="Menú móvil" class="flex flex-col border-t border-light-outline-strong dark:border-dark-outline-strong">
+          <a href="#obras" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>OBRAS</span>
+            <span class="font-label text-label-md text-amber">01</span>
+          </a>
+          <a href="#estudio" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>ESTUDIO</span>
+            <span class="font-label text-label-md text-amber">02</span>
+          </a>
+          <a href="#capacidades" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>CAPACIDADES</span>
+            <span class="font-label text-label-md text-amber">03</span>
+          </a>
+          <a href="#proceso" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>PROCESO</span>
+            <span class="font-label text-label-md text-amber">04</span>
+          </a>
+          <a href="#faq" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>FAQ</span>
+            <span class="font-label text-label-md text-amber">05</span>
+          </a>
+          <a href="#contacto" class="mobile-nav-link py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase hover:text-amber">
+            <span>CONTACTO</span>
+            <span class="font-label text-label-md text-amber">06</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-md pt-xl">
+        <div class="flex items-center justify-between gap-md">
+          <button id="lang-toggle-mobile" type="button" class="border border-light-outline-strong dark:border-dark-outline-strong px-md py-sm font-label text-label-md uppercase min-h-11">
+            <span id="lang-es-m" class="text-amber">ES</span> / <span id="lang-en-m">EN</span>
+          </button>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">34°36&#39;S 58°22&#39;W</span>
+        </div>
+        <a href="#contacto" class="mobile-nav-link w-full flex items-center justify-center bg-amber text-on-amber px-md py-md border border-amber font-label text-label-md uppercase min-h-12">
+          INICIAR PROYECTO ↗
+        </a>
+      </div>
+    </div>
+
+    <main class="relative z-10">
+
+      <!-- SECTION 1: HERO -->
+      <section class="px-md pt-xl pb-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between mb-lg text-light-on-surface-muted dark:text-dark-on-surface-muted">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">// MONOGRAFÍA 01</span>
+          </div>
+          <span class="font-label text-label-sm uppercase tabular-nums" data-design-text-token="label-sm">34°36&#39;S 58°22&#39;W</span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile uppercase text-light-on-surface dark:text-dark-on-surface mb-lg">ARQUITECTURA<br>QUE HABITA<br><span class="inline-block border-b-2 border-amber pb-xs">EL TIEMPO</span></h1>
+
+        <p class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted border-l border-light-outline-strong dark:border-dark-outline-strong pl-md mb-xl" data-design-text-token="label-sm">
+          HORMIGÓN VISTO, CLIMA Y ESTRUCTURA DESDE BUENOS AIRES PARA EL CONO SUR.
+        </p>
+
+        <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY9SIVx_nG63OGKSRd9UExNbxcnODAZj0Eae7Menla1RN2jAx71tgKfytgGkrVkAhgV_kPJfZ__6JO5opcjampGm5khWDsYwAyicT5AxcOtJDS9eGoGULwXtNKXoOYWlTMqA-UsJQKskgkf_81LSqO9EmHhYC5sKqh2biXYcNqFJkWSYSTcxuDED86Trch0w6RrSlO-ZyWPWBE5wLjbkC24VTb0V4kfz5Z7PeEt-RoORESKUMZpCq1kA" alt="Casa en el Delta, hormigón visto sobre el río Paraná" class="w-full h-full object-cover" data-stitch-original-src="fc111e5d8e4da4c9===../../images/hero_casa_delta.jpg">
+          </div>
+          <figcaption class="flex flex-col gap-xs px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface">
+            <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">FIG. 01 — CASA EN EL DELTA / 2026</span>
+            <span class="font-label text-label-sm uppercase text-amber tabular-nums" data-design-text-token="label-sm">TIGRE, BUENOS AIRES — 480 M²</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 2: SELECTED WORKS (Stacked Single Column) -->
+      <section id="obras" class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-xl">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 01 — OBRAS</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="label-sm">[06/06]</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-xl">
+          <!-- 01 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBetmwtiTWLlngpVngTe9lBJSdNp_3IDVc0YeKoZ12gJfZgARH5kIFKBf_p27Vqr8ETdm7NQ0oy08uXHrxtQ03lXX_wSUJtlc5JfWe6tmu7pfefVTNMZd4bTwvZNMfRdsSc-VwKxfSPh6KzcyMrx8iySQRy0nOlBxa-vT1U-zs4w6EuIQiJKfWqa7_W-Aq4huMHGRL3XfKSBGTRGFaCQJIB7mGBczL_DSGM-cb0W7LRNrsfwVJhMJgobAFxBkMeYo" alt="Pabellón Ribera" class="w-full h-full object-cover" data-stitch-original-src="09cc71a3e5cd986c===../../images/obra_01_pabellon_ribera.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">01/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">VICENTE LÓPEZ / 2025</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">PABELLÓN RIBERA</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <div class="flex items-center gap-xs">
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">CULTURAL</span>
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">PAISAJE</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwhGnziTjbUAG6HqCG-YT01Unf99PqauC1kzED7q1Nb3yNsVGSv2BglYVYy91BVxN17geSfgQ8Ng2QDsW_T4I3alhvKpK8YnM9OZwl0eoFreEQGtb0FXDwHdED29zsxlfOXsCzAoMicfRFZ_vaSoKiQRYzPkIL1MSJM8I-r5iCwHHoisFPwQjm45F3U-a9XRqwNgic9rrjOUYpDwyhu5HkVcVMjKlWxEohyVAwMRUBqSmI-ThMg0saEO5GhskN" alt="Casa Barrancas" class="w-full h-full object-cover" data-stitch-original-src="8903969336cca509===../../images/obra_02_casa_hormigon.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">02/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">SAN ISIDRO / 2025</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">CASA BARRANCAS</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">VIVIENDA</span>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfSQ7rwaF0UPbpHyPlSGiDHpln6_SOvjRNJo5U_4vK0D2ciGx98bQkCfPMa5n6HZA59_8F0nb7q6M0mVEvFb-pB7GOg7q44r_hDq41SkzFYEyJgDIExvEbSgHeqGQaOcehktonVnAHghNMt6TQeQLfZAP65y-x8Rf1yWctw2Tmaz6KxJekMKuFCWrmeV74932YKu4TGYlIZB75ZWFoy6Ax5sYDccDARQICvfZrp9_Snxevj8roElVy9C4C" alt="Museo del Sur" class="w-full h-full object-cover" data-stitch-original-src="b8913c4f79f5e537===../../images/obra_03_museo_sur.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">03/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">PARQUE PATRICIOS / 2024</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">MUSEO DEL SUR</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">CULTURAL</span>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCvl8bHLtmXMS6T84M-qavMoKWz7RsvC61nNlIRi3TP3qfbgF-Vz6ovUZ_vRatsf_0_KRVoAenk6v-IdEVGKsrLMernVbRJHDkjXIGo0h3UDIug8ty1xQbFOKiw0aX2BX-1vAWNzyEf4yc5CjHqq7PLvvhbvJdCrX2OOmOSgwtJzlLY80UadNTN4L4S1PlfRrT43F90L60z7oYKR3BUt-Xf62TlCMW5vk2dTw9cm0FBZMulkeMfsElmcpPleymLcJw" alt="Pasarela Humedal" class="w-full h-full object-cover" data-stitch-original-src="ab5f64d51915cf1c===../../images/obra_04_parque_humedal.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">04/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">TIGRE / 2024</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">PASARELA HUMEDAL</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <div class="flex items-center gap-xs">
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">PAISAJE</span>
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">CULTURAL</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDLnnHx494Dsb_mcZlOGpLUSGM1HEocIXHzJO4iv2o7EXdH-Pb6zqn3uo8PwmlaQHsMAadk5rbBQEVkr5Z5LFeVhf9ZpRXQptjOQQi25ZdX3TSogXmLS8gCpOxURX09TJXUG7RceplO5pkU5v_nJDCbNgWgLoQx6ejKq9lJnNezkgrGZSXFwPi_OvkLJNcuhX1hq2NnFu7Rn3kkwkI_iTRuWzjhTyLNBRXriklDkBK_mHY-7I-9ND7pLs2LS2kk_A" alt="Edificio Gorriti" class="w-full h-full object-cover" data-stitch-original-src="bee4daa7ba6b4834===../../images/obra_05_torre_palermo.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">05/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">PALERMO, CABA / 2023</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">EDIFICIO GORRITI</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">VIVIENDA</span>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a href="#contacto" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group block bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md">
+            <div class="relative overflow-hidden bg-light-surface-container dark:bg-dark-surface-container mb-md aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBGdNjx6h-hsxZ1F3CMAx51oBX5VKwNNo5XKjzrDD3bTRTr7ne0XORPruN2elRnmf1sILmYrMboNxVujNU6yOl_a1tZ872cvHDnQKjL3ZeSYEwMbLnPk0XOCyFnLLjo447OtKzMFWxcFH1yP4k4ZBIMVAALSgB-RU3zpgeZR12fFFOdrjL_FshoPEYpbjGaFY_RoBClofjivjvAgdXLezXXADK-f0aw1KncDFW6zxym_z-YELJAk-pa_AALKCWA" alt="Oratorio Pampa" class="w-full h-full object-cover" data-stitch-original-src="d7ada91173e001ec===../../images/obra_06_capilla_pampa.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-sm mb-xs">
+              <span class="font-label text-label-sm text-amber tabular-nums" data-design-text-token="label-sm">06/06</span>
+              <span class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums uppercase" data-design-text-token="label-sm">LOBOS, PBA / 2022</span>
+            </div>
+            <h3 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface mb-md" data-design-text-token="headline-md">ORATORIO PAMPA</h3>
+            <div class="flex flex-wrap items-center justify-between gap-sm pt-sm border-t border-light-outline dark:border-dark-outline">
+              <div class="flex items-center gap-xs">
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">CULTURAL</span>
+                <span class="font-label text-label-sm uppercase px-sm py-xs border border-light-outline-strong dark:border-dark-outline-strong text-light-on-surface-muted dark:text-dark-on-surface-muted">PAISAJE</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber py-xs" data-design-text-token="label-md">VER CASO ↗</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- SLOW MARQUEE STRIP -->
+      <div aria-label="Índice de obras" class="w-full overflow-hidden border-b border-light-outline-strong dark:border-dark-outline-strong py-md bg-light-surface dark:bg-dark-surface">
+        <div class="animate-marquee-slow items-center gap-xl">
+          <div class="flex items-center gap-xl shrink-0">
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">PABELLÓN RIBERA</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">CASA BARRANCAS</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">MUSEO DEL SUR</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">PASARELA HUMEDAL</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">EDIFICIO GORRITI</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">ORATORIO PAMPA</span>
+            <span class="font-label text-label-md text-amber">/</span>
+          </div>
+          <div aria-hidden="true" class="flex items-center gap-xl shrink-0">
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">PABELLÓN RIBERA</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">CASA BARRANCAS</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">MUSEO DEL SUR</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">PASARELA HUMEDAL</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">EDIFICIO GORRITI</span>
+            <span class="font-label text-label-md text-amber">/</span>
+            <span class="font-display text-headline-lg-mobile uppercase text-outline-bone">ORATORIO PAMPA</span>
+            <span class="font-label text-label-md text-amber">/</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: MANIFESTO -->
+      <section id="estudio" class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center gap-sm mb-lg">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 02 — MANIFIESTO</h2>
+        </div>
+
+        <p class="font-headline text-headline-lg-mobile uppercase text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          PROYECTAMOS <span class="text-amber">ESTRUCTURAS SILENCIOSAS</span> DONDE EL HORMIGÓN VISTO, LA LUZ NATURAL Y EL TERRITORIO DIALOGAN SIN ARTIFICIO. CADA OBRA ES UNA <span class="text-amber">PIEZA TÉCNICA</span> PENSADA PARA RESISTIR LA MODA Y <span class="text-amber">HABITAR EL TIEMPO</span>.
+        </p>
+      </section>
+
+      <!-- METRICS BAND -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center gap-sm mb-lg">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// TRAYECTORIA</h2>
+        </div>
+
+        <div class="grid grid-cols-1 border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+          <div class="p-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-baseline justify-between gap-md">
+            <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">14</span>
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">AÑOS</span>
+          </div>
+          <div class="p-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-baseline justify-between gap-md">
+            <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">62</span>
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">OBRAS ENTREGADAS</span>
+          </div>
+          <div class="p-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-baseline justify-between gap-md">
+            <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">9</span>
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">PREMIOS</span>
+          </div>
+          <div class="p-lg flex items-baseline justify-between gap-md">
+            <span class="font-display text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="display-lg-mobile">48.000</span>
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">M² CONSTRUIDOS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: CAPABILITIES -->
+      <section id="capacidades" class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-lg">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 03 — CAPACIDADES</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">[04]</span>
+        </div>
+
+        <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="border-t border-light-outline-strong dark:border-dark-outline-strong">
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong" open>
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">01</span>
+                <span class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">ARQUITECTURA</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                Anteproyecto, documentación ejecutiva y dirección de obra para residencias y equipamientos culturales.
+              </p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">02</span>
+                <span class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">INTERIORISMO</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                Diseño espacial interior, carpintería metálica y equipamiento fijo en madera maciza, piedra y acero.
+              </p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">03</span>
+                <span class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">PAISAJE</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                Integración topográfica y restauración con flora nativa pampeana y ribereña.
+              </p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">04</span>
+                <span class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">URBANISMO</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+                Planes maestros de escala intermedia y frentes costeros públicos en ciudades del Cono Sur.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- STUDIO NODES STRIP -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center gap-sm mb-lg">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 05 — NODOS DE OPERACIÓN</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-md">
+          <div class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex items-center justify-between gap-sm">
+            <div>
+              <div class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">BUENOS AIRES</div>
+              <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">34°36&#39;S 58°22&#39;W</div>
+            </div>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm uppercase text-amber">
+              <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+              ACTIVO
+            </span>
+          </div>
+
+          <div class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex items-center justify-between gap-sm">
+            <div>
+              <div class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">ROSARIO</div>
+              <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">32°57&#39;S 60°38&#39;W</div>
+            </div>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm uppercase text-amber">
+              <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+              ACTIVO
+            </span>
+          </div>
+
+          <div class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex items-center justify-between gap-sm">
+            <div>
+              <div class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">MONTEVIDEO</div>
+              <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">34°54&#39;S 56°09&#39;W</div>
+            </div>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm uppercase text-amber">
+              <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+              ACTIVO
+            </span>
+          </div>
+
+          <div class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex items-center justify-between gap-sm">
+            <div>
+              <div class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">SANTIAGO</div>
+              <div class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">33°26&#39;S 70°40&#39;W</div>
+            </div>
+            <span class="inline-flex items-center gap-xs font-label text-label-sm uppercase text-amber">
+              <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+              ACTIVO
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESO TIMELINE -->
+      <section id="proceso" class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-xl">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// PROCESO</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">[01–04]</span>
+        </div>
+
+        <div class="relative border-l border-light-outline-strong dark:border-dark-outline-strong pl-lg flex flex-col gap-xl">
+          <div class="relative flex flex-col gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber inline-block absolute -left-lg top-1.5 -translate-x-1/2" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-amber tabular-nums">01</span>
+            <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">ESCUCHA</h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Relevamiento del terreno, normativa municipal y programa de necesidades.</p>
+          </div>
+          <div class="relative flex flex-col gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber inline-block absolute -left-lg top-1.5 -translate-x-1/2" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-amber tabular-nums">02</span>
+            <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">ANTEPROYECTO</h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Definición volumétrica, implantación estructural y maquetas de estudio.</p>
+          </div>
+          <div class="relative flex flex-col gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber inline-block absolute -left-lg top-1.5 -translate-x-1/2" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-amber tabular-nums">03</span>
+            <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">DOCUMENTACIÓN</h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Legajo ejecutivo completo, cálculo de hormigón y detalles constructivos.</p>
+          </div>
+          <div class="relative flex flex-col gap-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber inline-block absolute -left-lg top-1.5 -translate-x-1/2" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-amber tabular-nums">04</span>
+            <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">OBRA</h3>
+            <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Dirección técnica semanal, control de encofrados y recepción final.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7: FAQ ACCORDION -->
+      <section id="faq" class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-lg">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 06 — FAQ</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">[01–06]</span>
+        </div>
+
+        <div class="border-t border-light-outline-strong dark:border-dark-outline-strong">
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">01</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Cuál es la escala mínima de obra?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Desarrollamos encargos desde 220 m² en vivienda unifamiliar hasta equipamientos culturales en todo el Cono Sur.</p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">02</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Cómo se estructuran los honorarios?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Presupuesto cerrado dividido en tres hitos: Anteproyecto, Documentación Ejecutiva y Dirección de Obra.</p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">03</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Cuánto demanda la documentación?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Entre 14 y 20 semanas según complejidad estructural e ingenierías asociadas.</p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">04</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Por qué hormigón visto sin revestimiento?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Envejece con dignidad frente al clima húmedo del Río de la Plata y reduce el mantenimiento.</p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">05</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Dirigen obras fuera de Buenos Aires?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Sí, con equipos asociados en Rosario, Montevideo y Santiago para control técnico semanal.</p>
+            </div>
+          </details>
+
+          <details class="border-b border-light-outline-strong dark:border-dark-outline-strong">
+            <summary class="flex items-center justify-between gap-md py-lg cursor-pointer list-none min-h-14">
+              <div class="flex items-baseline gap-md">
+                <span class="font-label text-label-md text-amber tabular-nums">06</span>
+                <span class="font-title text-body-lg text-light-on-surface dark:text-dark-on-surface">¿Cómo se coordina la primera reunión?</span>
+              </div>
+              <span class="font-label text-label-md uppercase text-amber shrink-0">[+]</span>
+            </summary>
+            <div class="pb-lg pl-xl">
+              <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Recibimos ubicación catastral y programa a través del formulario y respondemos en 48 horas hábiles.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 8: CONTACT -->
+      <section id="contacto" class="px-md pt-2xl pb-2xl">
+        <div class="flex items-center gap-sm mb-md">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// 07 — CONTACTO</h2>
+        </div>
+
+        <a href="mailto:estudio@volumen.example" class="block font-display font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface hover:text-amber mb-md">ESTUDIO@VOLUMEN.EXAMPLE</a>
+        <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mb-xl">
+          Av. Ejemplo 1234, Buenos Aires (estudio ficticio).
+        </p>
+
+        <form id="contact-form-mobile" class="flex flex-col gap-md">
+          <div>
+            <label for="fm-name" class="block font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted mb-xs">NOMBRE / ESTUDIO</label>
+            <input id="fm-name" type="text" required placeholder="Ej. Martín Echeverría" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-md py-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-amber focus:ring-0 min-h-12">
+          </div>
+          <div>
+            <label for="fm-email" class="block font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted mb-xs">CORREO ELECTRÓNICO</label>
+            <input id="fm-email" type="email" required placeholder="nombre@dominio.example" class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-md py-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-amber focus:ring-0 min-h-12">
+          </div>
+          <div>
+            <label for="fm-msg" class="block font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted mb-xs">UBICACIÓN Y PROGRAMA</label>
+            <textarea id="fm-msg" rows="3" required placeholder="Terreno en Tigre, 450 m², vivienda unifamiliar..." class="w-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-md py-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted focus:border-amber focus:ring-0"></textarea>
+          </div>
+          <button type="submit" class="w-full flex items-center justify-center bg-amber text-on-amber px-lg py-md border border-amber font-label text-label-md uppercase min-h-12">
+            <span>ENVIAR CONSULTA ↗</span>
+          </button>
+          <span id="form-feedback-mobile" class="font-label text-label-sm uppercase text-amber" hidden>CONSULTA REGISTRADA — RESPUESTA EN 48H HÁBILES.</span>
+        </form>
+      </section>
+
+    </main>
+
+    <!-- Footer in Mono + Cropped Single-Line Outlined Wordmark -->
+    <footer class="relative z-10 border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface overflow-hidden">
+      <div class="px-md pt-xl pb-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">© 2026 VOLUMEN ARQUITECTURA — BUENOS AIRES</span>
+          <span class="font-label text-label-sm uppercase text-amber">PROYECTO DE PORTFOLIO - ESTUDIO FICTICIO</span>
+        </div>
+        <nav aria-label="Navegación de pie de página" class="flex flex-wrap items-center gap-md">
+          <a href="#obras" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">OBRAS</a>
+          <a href="#estudio" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">ESTUDIO</a>
+          <a href="#proceso" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">PROCESO</a>
+          <a href="#faq" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">FAQ</a>
+          <a href="#" class="font-label text-label-sm uppercase text-amber py-xs">[ARRIBA ↑]</a>
+        </nav>
+      </div>
+
+      <div aria-hidden="true" class="px-md pt-sm overflow-hidden select-none">
+        <div class="font-display font-extrabold uppercase text-outline-bone wordmark-mobile translate-y-3">VOLUMEN</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      const menuOpen = document.getElementById('menu-open');
+      const menuClose = document.getElementById('menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuOpen && menuClose && mobileMenu) {
+        menuOpen.addEventListener('click', function () {
+          mobileMenu.hidden = false;
+          menuOpen.setAttribute('aria-expanded', 'true');
+        });
+        menuClose.addEventListener('click', function () {
+          mobileMenu.hidden = true;
+          menuOpen.setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.hidden = true;
+            menuOpen.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const form = document.getElementById('contact-form-mobile');
+      const feedback = document.getElementById('form-feedback-mobile');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

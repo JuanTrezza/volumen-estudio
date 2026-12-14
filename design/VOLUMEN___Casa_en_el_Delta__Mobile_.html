@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="es" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CASA EN EL DELTA — VOLUMEN (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="36f19eb1a2f349c6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber': '#FFB020',
+        'on-amber': '#14130F',
+        'graphite': '#14130F',
+        'bone': '#EDE9E0',
+        'accent': '#FFB020',
+        'on-accent': '#14130F',
+        'status-active': '#FFB020',
+        'light-primary': '#14130F',
+        'light-on-primary': '#EDE9E0',
+        'light-surface': '#EDE9E0',
+        'light-surface-container': '#E6E2D9',
+        'light-surface-container-high': '#CAC6BE',
+        'light-on-surface': '#14130F',
+        'light-on-surface-muted': '#605E57',
+        'light-outline': '#CAC6BE',
+        'light-outline-strong': '#605E57',
+        'dark-primary': '#FFB020',
+        'dark-on-primary': '#14130F',
+        'dark-surface': '#14130F',
+        'dark-surface-container': '#1D1C17',
+        'dark-surface-container-high': '#32302C',
+        'dark-on-surface': '#EDE9E0',
+        'dark-on-surface-muted': '#94908A',
+        'dark-outline': '#32302C',
+        'dark-outline-strong': '#494741',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'section': '112px',
+        'page-x': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['84px', { lineHeight: '0.92', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-lg': ['64px', { lineHeight: '0.95', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '1.1', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '240ms',
+        'image-reveal': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .blueprint-cross { position: relative; }
+    .blueprint-cross::before, .blueprint-cross::after { content: ""; position: absolute; background-color: currentColor; pointer-events: none; }
+    .blueprint-cross::before { width: 11px; height: 1px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .blueprint-cross::after { width: 1px; height: 11px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-amber selection:text-on-amber">
+
+  <div class="relative min-h-screen w-full overflow-x-hidden">
+
+    <!-- Visible 4-Column Hairline Grid Overlay -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 px-md">
+      <div class="grid h-full grid-cols-4 gap-sm">
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+      </div>
+    </div>
+
+    <!-- Mobile Top Bar (Shared Shell) -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface dark:bg-dark-surface border-b border-light-outline-strong dark:border-dark-outline-strong">
+      <div class="px-md py-md flex items-center justify-between gap-sm">
+        <a href="../homepage-mobile/VolumenHomepageMobile.html" class="inline-flex items-center gap-sm font-display text-title-md uppercase tracking-tight text-light-on-surface dark:text-dark-on-surface">
+          <span class="inline-block w-3 h-3 border-2 border-amber" aria-hidden="true"></span>
+          <span data-design-text-token="title-md">VOLUMEN</span>
+        </a>
+
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar modo claro u oscuro" class="inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface p-sm border border-light-outline-strong dark:border-dark-outline-strong min-w-11 min-h-11">
+            <span id="theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <button id="menu-open" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center gap-xs bg-amber text-on-amber px-md py-sm border border-amber font-label text-label-md uppercase min-h-11">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+            <span data-design-text-token="label-md">MENÚ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Screen Hamburger Menu Overlay -->
+    <div id="mobile-menu" hidden class="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex flex-col justify-between p-md overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b border-light-outline-strong dark:border-dark-outline-strong pb-md mb-lg">
+          <div class="inline-flex items-center gap-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-sm py-xs">
+            <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase tabular-nums">BUENOS AIRES 17:55 ART (UTC-3)</span>
+          </div>
+          <button id="menu-close" type="button" aria-label="Cerrar menú" class="inline-flex items-center gap-xs border border-light-outline-strong dark:border-dark-outline-strong px-md py-sm font-label text-label-md uppercase text-amber min-h-11">[CERRAR ×]</button>
+        </div>
+
+        <nav aria-label="Menú móvil" class="flex flex-col border-t border-light-outline-strong dark:border-dark-outline-strong">
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#obras" class="py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase text-amber"><span>OBRAS</span><span class="font-label text-label-md">01</span></a>
+          <a href="../estudio-mobile/EstudioVolumenMobile.html" class="py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase"><span>ESTUDIO</span><span class="font-label text-label-md text-amber">02</span></a>
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#proceso" class="py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase"><span>PROCESO</span><span class="font-label text-label-md text-amber">03</span></a>
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#faq" class="py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase"><span>FAQ</span><span class="font-label text-label-md text-amber">04</span></a>
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#contacto" class="py-lg border-b border-light-outline-strong dark:border-dark-outline-strong flex items-center justify-between font-display text-headline-lg-mobile uppercase"><span>CONTACTO</span><span class="font-label text-label-md text-amber">05</span></a>
+        </nav>
+      </div>
+      <a href="../homepage-mobile/VolumenHomepageMobile.html#contacto" class="w-full flex items-center justify-center bg-amber text-on-amber px-md py-md border border-amber font-label text-label-md uppercase min-h-12">INICIAR PROYECTO ↗</a>
+    </div>
+
+    <main class="relative z-10">
+
+      <!-- HERO -->
+      <section class="px-md pt-xl pb-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-lg">
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#obras" class="font-label text-label-sm uppercase text-amber py-xs">[← VOLVER A OBRAS]</a>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">01/06</span>
+        </div>
+
+        <h1 class="font-display text-headline-lg-mobile uppercase text-light-on-surface dark:text-dark-on-surface mb-lg" data-design-text-token="headline-lg-mobile">CASA EN EL DELTA</h1>
+
+        <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAY9SIVx_nG63OGKSRd9UExNbxcnODAZj0Eae7Menla1RN2jAx71tgKfytgGkrVkAhgV_kPJfZ__6JO5opcjampGm5khWDsYwAyicT5AxcOtJDS9eGoGULwXtNKXoOYWlTMqA-UsJQKskgkf_81LSqO9EmHhYC5sKqh2biXYcNqFJkWSYSTcxuDED86Trch0w6RrSlO-ZyWPWBE5wLjbkC24VTb0V4kfz5Z7PeEt-RoORESKUMZpCq1kA" alt="Casa en el Delta" class="w-full h-full object-cover" data-stitch-original-src="fc111e5d8e4da4c9===../../images/hero_casa_delta.jpg">
+          </div>
+          <figcaption class="flex flex-col gap-xs px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface">
+            <span class="font-label text-label-sm uppercase tabular-nums">FIG. 01 — CASA EN EL DELTA / 2026</span>
+            <span class="font-label text-label-sm uppercase text-amber tabular-nums">TIGRE, BUENOS AIRES — 480 M²</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- TECHNICAL SHEET -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center gap-sm mb-lg">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber">// FICHA TÉCNICA</h2>
+        </div>
+
+        <div class="grid grid-cols-1 border-t border-l border-r border-light-outline-strong dark:border-dark-outline-strong">
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">CLIENTE</span>
+            <span class="font-label text-label-md uppercase">FLIA. ROLDÁN-KRAUS (FICTICIO)</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">UBICACIÓN</span>
+            <span class="font-label text-label-md uppercase">ARROYO ESPERA, TIGRE, PBA</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">SUPERFICIE</span>
+            <span class="font-label text-label-md uppercase tabular-nums">480 M² CUBIERTOS + 110 M² DECK</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">AÑO</span>
+            <span class="font-label text-label-md uppercase tabular-nums">2026</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">PROGRAMA</span>
+            <span class="font-label text-label-md uppercase">VIVIENDA UNIFAMILIAR Y TALLER</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">MATERIALES</span>
+            <span class="font-label text-label-md uppercase">HORMIGÓN VISTO ENCOFRADO EN PINO, ACERO NEGRO, LAPACHO</span>
+          </div>
+          <div class="p-md border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
+            <span class="font-label text-label-sm uppercase text-amber">ESTADO</span>
+            <span class="font-label text-label-md uppercase text-amber">OBRA FINALIZADA</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- NARRATIVE -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center gap-sm mb-lg">
+          <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+          <h2 class="font-label text-label-md uppercase text-amber">// MEMORIA DESCRIPTIVA</h2>
+        </div>
+
+        <div class="flex flex-col gap-lg">
+          <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
+            Implantada sobre pilotes hincados en la primera sección de islas del Delta del Paraná, la vivienda resuelve la tensión entre la crecida estacional del río y la permanencia de una pieza de hormigón armado.
+          </p>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
+            Hacia el norte, carpinterías de acero negro de piso a techo capturan la luz rasante sobre el juncal, mientras que al sur un volumen ciego protege el taller y las circulaciones verticales.
+          </p>
+        </div>
+      </section>
+
+      <!-- 5-IMAGE STACKED GALLERY -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-lg">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber">// REGISTRO FOTOGRÁFICO</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">05</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-lg">
+          <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="aspect-[4/3] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrB9fSb1G4GHBdgpufUa_Qt36hsVsuiNzJb4t541OT3EvR496A0Ew8MhJwo-OK93NnpdsYI5Jk-0sm2fiZlFeND53ZngHHjwB12uZyENcdv6U01YZ88Dc9WsRk0RbIs-9IwkpOmjnRKCylW3NMR3B16VPOFWF-9BSs2NidwR6N8Jog_7X6ZZFjtkNlUSTaVwsjzFFvKwZFNgi5tXFslZWOA8fRJ_wXw1rXpA8vUA3vmBzJiK3Bd2mZoXR871cVE" alt="Estar principal" class="w-full h-full object-cover" data-stitch-original-src="077cb3910bff6aa9===../../images/delta_gal_01_living.jpg"></div>
+            <figcaption class="px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">FIG. 02 — ESTAR PRINCIPAL</figcaption>
+          </figure>
+          <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="aspect-[3/4] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrBbr_scI6EagAs4pPkTC40p3EuCPhaK7Q5ZPCuXvJVh7s_47r5WcQ8ww-A6nGT3Dgr4_wIZOVnU6aDfdI_8LBXK8WHlbcB5SJUtxrRkxKaD1iqpmoGnIP5iHF7YJvZdqlukGR03kpeXt11iantyieS82cePdTmkKC-ECb6Taxo2P_67kWaw7jDIuPLN8P_fYggUMtIb4787wKHoOhGC_buMDceIrqNE6YI8-0cMVM35Budwg1kejIi8PjxRzuNp" alt="Lucarna y escalera" class="w-full h-full object-cover" data-stitch-original-src="25d578a4409c0519===../../images/delta_gal_02_escalera.jpg"></div>
+            <figcaption class="px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">FIG. 03 — LUCARNA Y ESCALERA</figcaption>
+          </figure>
+          <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="aspect-[4/3] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMpCs1s90ZOILB5gQaquMEYG6b3jHslBVQIxWDvqHQoqRBq6cn6Nc94A2y9JaBOuvr0qGS0drfbdfSXdo2ID6YkaaNv1BMBmZ7vzQrsYz1DRX7p_3hgMn_MW_CFpl-e0jJlTB6kMwn1Rb691_vD0epnZPDJac5b18xR48fpRMw8CSYmCnzuPhqGmCyp1Ulpq2bWbapBGRW9kLJxVbKpRElaCVSRTWoiLVrBcEhKmxZld56w6ZvRrRdMT9nw8g" alt="Voladizo y muelle" class="w-full h-full object-cover" data-stitch-original-src="dbceec74e1c05292===../../images/delta_gal_03_muelle.jpg"></div>
+            <figcaption class="px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">FIG. 04 — VOLADIZO Y MUELLE</figcaption>
+          </figure>
+          <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="aspect-[4/3] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrC7UhKSRmb1oqBwXZCX-kl_ZgQ3wTMD4GBZ_z0cNCqq1gXmcwSb5vcBIiw0fK1uD7yWfLLBd3CUC1kOjpKD_0XOtNQkEkb-S9xK6ADY1d4vRO7AdakLwKSkUBMT51CghY-jvzmWXHXIVrqyOlRBgh3argl2h7j1DpAjyidEx34qE_YQOj1A8x0JACk04a00UbowrK9Dp0Z5CprZFFvcrbRUzx9jiR2fBylqjkGmY_SzMFRr8m9ubYK8YBXZ" alt="Patio interno" class="w-full h-full object-cover" data-stitch-original-src="6d5d6238ebfa98ac===../../images/delta_gal_04_patio.jpg"></div>
+            <figcaption class="px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">FIG. 05 — PATIO INTERNO</figcaption>
+          </figure>
+          <figure class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="aspect-[16/9] overflow-hidden"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAY9SIVx_nG63OGKSRd9UExNbxcnODAZj0Eae7Menla1RN2jAx71tgKfytgGkrVkAhgV_kPJfZ__6JO5opcjampGm5khWDsYwAyicT5AxcOtJDS9eGoGULwXtNKXoOYWlTMqA-UsJQKskgkf_81LSqO9EmHhYC5sKqh2biXYcNqFJkWSYSTcxuDED86Trch0w6RrSlO-ZyWPWBE5wLjbkC24VTb0V4kfz5Z7PeEt-RoORESKUMZpCq1kA" alt="Implantación general" class="w-full h-full object-cover" data-stitch-original-src="fc111e5d8e4da4c9===../../images/hero_casa_delta.jpg"></div>
+            <figcaption class="px-md py-sm border-t border-light-outline-strong dark:border-dark-outline-strong font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">FIG. 06 — IMPLANTACIÓN GENERAL</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- BLUEPRINT DRAWING -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-sm mb-lg">
+          <div class="flex items-center gap-sm">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber">// PLANIMETRÍA</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">ESC. 1:100</span>
+        </div>
+
+        <div class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container p-md">
+          <svg viewBox="0 0 360 220" class="w-full h-auto text-light-on-surface dark:text-dark-on-surface" role="img" aria-label="Plano esquemático de Casa en el Delta">
+            <g stroke="#494741" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="30" y1="10" x2="30" y2="210"></line>
+              <line x1="180" y1="10" x2="180" y2="210"></line>
+              <line x1="330" y1="10" x2="330" y2="210"></line>
+              <line x1="10" y1="40" x2="350" y2="40"></line>
+              <line x1="10" y1="120" x2="350" y2="120"></line>
+              <line x1="10" y1="185" x2="350" y2="185"></line>
+            </g>
+            <rect x="30" y="40" width="300" height="80" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <line x1="180" y1="40" x2="180" y2="120" stroke="#FFB020" stroke-width="1.5"></line>
+            <line x1="10" y1="185" x2="350" y2="185" stroke="#FFB020" stroke-width="1.5"></line>
+            <rect x="55" y="145" width="250" height="30" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <line x1="90" y1="175" x2="90" y2="205" stroke="currentColor" stroke-width="2.5"></line>
+            <line x1="270" y1="175" x2="270" y2="205" stroke="currentColor" stroke-width="2.5"></line>
+            <g fill="#FFB020" font-family="JetBrains Mono, monospace" font-size="9">
+              <text x="36" y="55">PLANTA +3.20M</text>
+              <text x="62" y="164">CORTE A-A&#39;</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- PULL QUOTE -->
+      <section class="px-md py-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <blockquote class="flex flex-col gap-md">
+          <p class="font-headline text-headline-lg-mobile uppercase text-amber text-pretty">
+            “ELEVAR EL HORMIGÓN SOBRE EL AGUA ES LA ÚNICA MANERA DE DEJAR QUE EL RÍO SIGA RESPIRANDO DEBAJO DE LA CASA.”
+          </p>
+          <footer class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            — MATEO VILLALBA (MEMORIA DE OBRA, 2026)
+          </footer>
+        </blockquote>
+      </section>
+
+      <!-- NEXT PROJECT -->
+      <section class="px-md py-2xl">
+        <span class="block font-label text-label-sm uppercase text-amber mb-xs">PRÓXIMO PROYECTO</span>
+        <h2 class="font-display text-headline-lg-mobile uppercase text-light-on-surface dark:text-dark-on-surface mb-lg">PABELLÓN RIBERA</h2>
+        <a href="../homepage-mobile/VolumenHomepageMobile.html#obras" class="w-full flex items-center justify-center bg-amber text-on-amber px-lg py-md border border-amber font-label text-label-md uppercase min-h-12">
+          PRÓXIMO PROYECTO ↗
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Mobile Footer -->
+    <footer class="relative z-10 border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface overflow-hidden">
+      <div class="px-md pt-xl pb-lg flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">© 2026 VOLUMEN ARQUITECTURA — BUENOS AIRES</span>
+          <span class="font-label text-label-sm uppercase text-amber">PROYECTO DE PORTFOLIO - ESTUDIO FICTICIO</span>
+        </div>
+        <nav aria-label="Navegación de pie de página" class="flex flex-wrap items-center gap-md">
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#obras" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">OBRAS</a>
+          <a href="../estudio-mobile/EstudioVolumenMobile.html" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">ESTUDIO</a>
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#proceso" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">PROCESO</a>
+          <a href="../homepage-mobile/VolumenHomepageMobile.html#faq" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted py-xs">FAQ</a>
+          <a href="#" class="font-label text-label-sm uppercase text-amber py-xs">[ARRIBA ↑]</a>
+        </nav>
+      </div>
+
+      <div aria-hidden="true" class="px-md pt-sm overflow-hidden select-none text-light-on-surface dark:text-dark-on-surface">
+        <svg viewBox="0 0 360 46" class="w-full h-auto block translate-y-2" role="img" aria-label="VOLUMEN">
+          <text x="180" y="38" text-anchor="middle" textLength="354" lengthAdjust="spacing" font-family="Syne, sans-serif" font-weight="800" font-size="38" fill="none" stroke="currentColor" stroke-width="1">VOLUMEN</text>
+        </svg>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+      const menuOpen = document.getElementById('menu-open');
+      const menuClose = document.getElementById('menu-close');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuOpen && menuClose && mobileMenu) {
+        menuOpen.addEventListener('click', function () { mobileMenu.hidden = false; });
+        menuClose.addEventListener('click', function () { mobileMenu.hidden = true; });
+      }
+    })();
+  </script>
+
+
+</body></html>

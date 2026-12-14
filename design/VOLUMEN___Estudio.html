@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="es" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTUDIO — VOLUMEN Arquitectura</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="36f19eb1a2f349c6===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'amber': '#FFB020',
+        'on-amber': '#14130F',
+        'graphite': '#14130F',
+        'bone': '#EDE9E0',
+        'accent': '#FFB020',
+        'on-accent': '#14130F',
+        'status-active': '#FFB020',
+        'light-primary': '#14130F',
+        'light-on-primary': '#EDE9E0',
+        'light-surface': '#EDE9E0',
+        'light-surface-container': '#E6E2D9',
+        'light-surface-container-high': '#CAC6BE',
+        'light-on-surface': '#14130F',
+        'light-on-surface-muted': '#605E57',
+        'light-outline': '#CAC6BE',
+        'light-outline-strong': '#605E57',
+        'dark-primary': '#FFB020',
+        'dark-on-primary': '#14130F',
+        'dark-surface': '#14130F',
+        'dark-surface-container': '#1D1C17',
+        'dark-surface-container-high': '#32302C',
+        'dark-on-surface': '#EDE9E0',
+        'dark-on-surface-muted': '#94908A',
+        'dark-outline': '#32302C',
+        'dark-outline-strong': '#494741',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'section': '112px',
+        'page-x': '32px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"JetBrains Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['84px', { lineHeight: '0.92', letterSpacing: '-0.03em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.0', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-lg': ['64px', { lineHeight: '0.95', letterSpacing: '-0.025em', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '1.1', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['20px', { lineHeight: '1.35', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '1.55', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '1.4', letterSpacing: '0.06em', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-expand': '240ms',
+        'image-reveal': '400ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-expand': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+        'image-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .blueprint-cross { position: relative; }
+    .blueprint-cross::before,
+    .blueprint-cross::after {
+      content: "";
+      position: absolute;
+      background-color: currentColor;
+      pointer-events: none;
+    }
+    .blueprint-cross::before { width: 11px; height: 1px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .blueprint-cross::after { width: 1px; height: 11px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-amber selection:text-on-amber">
+
+  <div class="relative min-h-screen w-full overflow-x-hidden">
+
+    <!-- Visible 12-Column Hairline Grid Overlay -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 mx-auto max-w-7xl px-md md:px-page-x">
+      <div class="grid h-full grid-cols-4 md:grid-cols-12 gap-md">
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+        <div class="hidden md:block border-x border-light-outline dark:border-dark-outline opacity-40"></div>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar (Shared Shell) -->
+    <header class="sticky top-0 z-40 w-full bg-light-surface dark:bg-dark-surface border-b border-light-outline-strong dark:border-dark-outline-strong">
+      <div class="mx-auto max-w-7xl px-md md:px-page-x py-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex items-center gap-lg">
+          <a href="../homepage/VolumenHomepage.html" class="inline-flex items-center gap-sm font-display text-title-md uppercase tracking-tight text-light-on-surface dark:text-dark-on-surface hover:text-amber transition-colors duration-state-change">
+            <span class="inline-block w-3 h-3 border-2 border-amber" aria-hidden="true"></span>
+            <span data-design-text-token="title-md">VOLUMEN</span>
+          </a>
+
+          <div class="hidden xl:inline-flex items-center gap-sm bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-strong dark:border-dark-outline-strong px-sm py-xs">
+            <span class="w-2 h-2 rounded-full bg-status-active inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm uppercase text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="label-sm">BUENOS AIRES 17:55 ART (UTC-3)</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-lg">
+          <a href="../homepage/VolumenHomepage.html#obras" class="font-label text-label-md uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-md">OBRAS</a>
+          <a href="../estudio/EstudioVolumen.html" class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">ESTUDIO</a>
+          <a href="../homepage/VolumenHomepage.html#proceso" class="font-label text-label-md uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-md">PROCESO</a>
+          <a href="../homepage/VolumenHomepage.html#faq" class="font-label text-label-md uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-md">FAQ</a>
+          <a href="../homepage/VolumenHomepage.html#contacto" class="font-label text-label-md uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-md">CONTACTO</a>
+        </nav>
+
+        <div class="flex items-center gap-sm">
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar modo claro u oscuro" class="inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface p-sm border border-light-outline-strong dark:border-dark-outline-strong transition-colors duration-state-change hover:border-amber hover:text-amber">
+            <span id="theme-icon" class="material-symbols-outlined text-body-lg" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="../homepage/VolumenHomepage.html#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-sm bg-amber text-on-amber px-md py-sm border border-amber font-label text-label-md uppercase transition-colors duration-state-change hover:bg-light-on-surface hover:text-light-surface dark:hover:bg-bone dark:hover:text-graphite">
+            <span data-design-text-token="label-md">INICIAR PROYECTO ↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10">
+
+      <!-- STUDIO HERO + STORY -->
+      <section class="mx-auto max-w-7xl px-md md:px-page-x pt-2xl pb-3xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-md mb-xl">
+          <div class="flex items-center gap-md">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// EL ESTUDIO — DESDE 2012</span>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">BUENOS AIRES / CONO SUR</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface mb-2xl" data-design-text-token="display-lg">
+          MATERIA, CLIMA<br>Y PERMANENCIA
+        </h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl border-t border-light-outline-strong dark:border-dark-outline-strong pt-2xl">
+          <div class="lg:col-span-4">
+            <span class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">HISTORIA BREVE</span>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-xl">
+            <p class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+              VOLUMEN nace en Buenos Aires en 2012 como un taller independiente dedicado a la investigación tectónica del hormigón visto, la madera nativa y la estructura metálica expuesta.
+            </p>
+            <p class="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty" data-design-text-token="body-lg">
+              Trabajamos en equipos reducidos desde el primer croquis hasta la dirección de obra, evitando soluciones estandarizadas para responder con precisión al territorio y al clima de cada sitio.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM GRID (4 PEOPLE IN GRAYSCALE) -->
+      <section class="mx-auto max-w-7xl px-md md:px-page-x py-3xl border-b border-light-outline-strong dark:border-dark-outline-strong">
+        <div class="flex items-center justify-between gap-md mb-2xl">
+          <div class="flex items-center gap-md">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// EQUIPO DE DIRECCIÓN</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">04 SOCIOS Y DIRECTORES</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">
+          <!-- 01 -->
+          <article class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCV51tiQOSWjzeqsmQDIgriNBVoQdxkzq1TbCnHlOvrYH0nCr6-Jt_uQkFCe-BvJzrzylv3rQ62NoXTt89Ml4U7hr5myqRTj0FGKWvq23EGfnrKWaaT0r-HFQYfQIWgoRw0OiBKZikGkL-PNOmjjJawd8WKk7WWuC3jaxTJj4BVrUtqXTRYcK3q_whV-POUGNylgNprNoo_T5e8Ubf_IcxEZntH21FzBbmCVSUcHHxcYXldsKgQLQ" alt="Mateo Villalba, Socio Fundador" class="w-full h-full object-cover grayscale" data-stitch-original-src="efdc676e46a92126===../../images/team_01_mateo.jpg">
+            </div>
+            <div class="flex flex-col gap-xs pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-amber tabular-nums">01</span>
+              <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">MATEO VILLALBA</h3>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">SOCIO FUNDADOR / PROYECTO</span>
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5hXAxSrEhO2BONRSbZ4-XdOmlTKQCZmywBNYAEDGHqbxif0EbOvADoDzIa2j3eeVwRikd25rbh7egBA8Y8ldn8FZjI6wgMb5DRIwBnb4QX_SNNlT5DC1XemmRz9fqs9sw0bMSJaW8tz-AtaZD59qHg-y3DXYZTau5nGnnb0d_lk_-vkl96ck7YjIdhgI6lgqaGzSuwJ9ctOGM_SlOQP4qnDTpbJuuVQnFTdrXoGHg--0yGD6mpw" alt="Lucía Fernández, Socia Directora" class="w-full h-full object-cover grayscale" data-stitch-original-src="1282c5326f4967d0===../../images/team_02_lucia.jpg">
+            </div>
+            <div class="flex flex-col gap-xs pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-amber tabular-nums">02</span>
+              <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">LUCÍA FERNÁNDEZ</h3>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">SOCIA / DIRECCIÓN EJECUTIVA</span>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6TCKX1q9KomaJN2j9arjZJAAF3E2XFQ3SrcpTccyafJwFSgqW-DKwcE11XTSep0mi1IJkVp_rOt6JQp7DE-b_TwwkM-V_I2F4nfgrA5FkNxbriWPnqXRpiMJbIHFn7MXnvtYijFymnYHh7Fsx8uzjSEXl1YB_RWSLPr1PeLnZHvmKA4sAGCcu-H4-CoiSO9QU2l8oNfMvWkcqrQQ0ZMHRZcyWKYW7gTIDme7c18mOGLSZAR9PzsfU_3M" alt="Santiago Pereyra, Director de Obra" class="w-full h-full object-cover grayscale" data-stitch-original-src="26f83bc19016ae2f===../../images/team_03_santiago.jpg">
+            </div>
+            <div class="flex flex-col gap-xs pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-amber tabular-nums">03</span>
+              <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">SANTIAGO PEREYRA</h3>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">DIRECTOR DE OBRA</span>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md">
+            <div class="aspect-[3/4] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgGtS5_0wR2V0Z9yTOKvyoetOVJEGYFiwY6DmKXXqiqLvP3kFgzShBXUp0L_nNafk4x6OlPxmD6ErRbIwEmHnC3coPDYcfeKScwWTFdeavyFJ_exLdSGwGTeM4oBrUeN5_RK6Qsa_AhfNB9RkGkQo9Or6ksaiotewBeuG_yA4vvbQZlw6iIs8lmJRg1PWoElWuVHISvvrllp0e-TLbZFtFxqPE5kk1qxH66qC2n1owSkpcuLkrwp8P" alt="Camila Domínguez, Directora de Paisaje" class="w-full h-full object-cover grayscale" data-stitch-original-src="cab5f8106816bedf===../../images/team_04_camila.jpg">
+            </div>
+            <div class="flex flex-col gap-xs pt-sm border-t border-light-outline dark:border-dark-outline">
+              <span class="font-label text-label-sm text-amber tabular-nums">04</span>
+              <h3 class="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">CAMILA DOMÍNGUEZ</h3>
+              <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">DIRECTORA DE PAISAJE</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PUBLICACIONES Y PREMIOS (FICTIONAL) -->
+      <section class="mx-auto max-w-7xl px-md md:px-page-x py-3xl">
+        <div class="flex items-center justify-between gap-md mb-xl">
+          <div class="flex items-center gap-md">
+            <span class="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true"></span>
+            <h2 class="font-label text-label-md uppercase text-amber" data-design-text-token="label-md">// PUBLICACIONES Y PREMIOS</h2>
+          </div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums">SELECCIÓN FICTICIA [2018–2026]</span>
+        </div>
+
+        <div class="border-t border-light-outline-strong dark:border-dark-outline-strong">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-md py-lg border-b border-light-outline-strong dark:border-dark-outline-strong items-center">
+            <span class="md:col-span-2 font-label text-label-md text-amber tabular-nums">2026</span>
+            <span class="md:col-span-5 font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">PREMIO BIENAL DEL PLATA — PRIMER PUESTO</span>
+            <span class="md:col-span-3 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">CASA EN EL DELTA</span>
+            <span class="md:col-span-2 font-label text-label-sm uppercase text-amber md:text-right">PREMIO</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-md py-lg border-b border-light-outline-strong dark:border-dark-outline-strong items-center">
+            <span class="md:col-span-2 font-label text-label-md text-amber tabular-nums">2025</span>
+            <span class="md:col-span-5 font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">REVISTA TRAZO AUSTRAL N.º 48</span>
+            <span class="md:col-span-3 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">PABELLÓN RIBERA</span>
+            <span class="md:col-span-2 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted md:text-right">PUBLICACIÓN</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-md py-lg border-b border-light-outline-strong dark:border-dark-outline-strong items-center">
+            <span class="md:col-span-2 font-label text-label-md text-amber tabular-nums">2024</span>
+            <span class="md:col-span-5 font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">DISTINCIÓN TECTÓNICA CONO SUR</span>
+            <span class="md:col-span-3 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">MUSEO DEL SUR</span>
+            <span class="md:col-span-2 font-label text-label-sm uppercase text-amber md:text-right">PREMIO</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-md py-lg border-b border-light-outline-strong dark:border-dark-outline-strong items-center">
+            <span class="md:col-span-2 font-label text-label-md text-amber tabular-nums">2023</span>
+            <span class="md:col-span-5 font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">ANUARIO MONOGRAFÍA PAMPA</span>
+            <span class="md:col-span-3 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">EDIFICIO GORRITI</span>
+            <span class="md:col-span-2 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted md:text-right">PUBLICACIÓN</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="relative z-10 border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface overflow-hidden">
+      <div class="mx-auto max-w-7xl px-md md:px-page-x pt-xl pb-lg flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">© 2026 VOLUMEN ARQUITECTURA — BUENOS AIRES, ARGENTINA</span>
+          <span class="font-label text-label-sm uppercase text-amber" data-design-text-token="label-sm">PROYECTO DE PORTFOLIO - ESTUDIO FICTICIO</span>
+        </div>
+
+        <nav aria-label="Navegación de pie de página" class="flex flex-wrap items-center gap-lg">
+          <a href="../homepage/VolumenHomepage.html#obras" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-sm">OBRAS</a>
+          <a href="../estudio/EstudioVolumen.html" class="font-label text-label-sm uppercase text-amber" data-design-text-token="label-sm">ESTUDIO</a>
+          <a href="../homepage/VolumenHomepage.html#proceso" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-sm">PROCESO</a>
+          <a href="../homepage/VolumenHomepage.html#faq" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-sm">FAQ</a>
+          <a href="../homepage/VolumenHomepage.html#contacto" class="font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-amber transition-colors duration-state-change" data-design-text-token="label-sm">CONTACTO</a>
+          <a href="#" class="font-label text-label-sm uppercase text-amber hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">[VOLVER ARRIBA ↑]</a>
+        </nav>
+      </div>
+
+      <div aria-hidden="true" class="mx-auto max-w-7xl px-md md:px-page-x pt-md overflow-hidden select-none text-light-on-surface dark:text-dark-on-surface">
+        <svg viewBox="0 0 1200 112" class="w-full h-auto block translate-y-3" role="img" aria-label="VOLUMEN">
+          <text x="600" y="102" text-anchor="middle" textLength="1180" lengthAdjust="spacing" font-family="Syne, sans-serif" font-weight="800" font-size="118" fill="none" stroke="currentColor" stroke-width="1.5">VOLUMEN</text>
+        </svg>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (themeBtn && themeIcon) {
+        themeBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

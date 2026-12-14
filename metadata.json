@@ -1,0 +1,6 @@
+{
+  "name": "VOLUMEN — Estudio de Arquitectura",
+  "description": "Portfolio arquitectónico y monografía digital de VOLUMEN, estudio de arquitectura tectónica en Buenos Aires y el Cono Sur.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
