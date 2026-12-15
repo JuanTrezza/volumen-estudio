@@ -10,7 +10,8 @@ interface CaseStudyViewProps {
 
 export function CaseStudyView({ lang }: CaseStudyViewProps) {
   const { slug } = useParams<{ slug: string }>();
-  const project = slug ? CASE_STUDIES[slug] : undefined;
+  // hasOwn: evita que /obras/constructor resuelva a una propiedad del prototipo.
+  const project = slug && Object.hasOwn(CASE_STUDIES, slug) ? CASE_STUDIES[slug] : undefined;
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
   useEffect(() => {

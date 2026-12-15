@@ -86,37 +86,40 @@ export interface AwardItem {
   kind: LocalizedText;
 }
 
+// Imágenes locales en public/images/. BASE_URL = "/volumen-estudio/" en producción.
+const img = (file: string): string => `${import.meta.env.BASE_URL}images/${file}`;
+
 export const IMAGES = {
   heroCasaDelta:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAY9SIVx_nG63OGKSRd9UExNbxcnODAZj0Eae7Menla1RN2jAx71tgKfytgGkrVkAhgV_kPJfZ__6JO5opcjampGm5khWDsYwAyicT5AxcOtJDS9eGoGULwXtNKXoOYWlTMqA-UsJQKskgkf_81LSqO9EmHhYC5sKqh2biXYcNqFJkWSYSTcxuDED86Trch0w6RrSlO-ZyWPWBE5wLjbkC24VTb0V4kfz5Z7PeEt-RoORESKUMZpCq1kA',
+    img('hero.jpg'),
   obra01PabellonRibera:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDBetmwtiTWLlngpVngTe9lBJSdNp_3IDVc0YeKoZ12gJfZgARH5kIFKBf_p27Vqr8ETdm7NQ0oy08uXHrxtQ03lXX_wSUJtlc5JfWe6tmu7pfefVTNMZd4bTwvZNMfRdsSc-VwKxfSPh6KzcyMrx8iySQRy0nOlBxa-vT1U-zs4w6EuIQiJKfWqa7_W-Aq4huMHGRL3XfKSBGTRGFaCQJIB7mGBczL_DSGM-cb0W7LRNrsfwVJhMJgobAFxBkMeYo',
+    img('obra-pabellon-ribera.jpg'),
   obra02CasaHormigon:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAwhGnziTjbUAG6HqCG-YT01Unf99PqauC1kzED7q1Nb3yNsVGSv2BglYVYy91BVxN17geSfgQ8Ng2QDsW_T4I3alhvKpK8YnM9OZwl0eoFreEQGtb0FXDwHdED29zsxlfOXsCzAoMicfRFZ_vaSoKiQRYzPkIL1MSJM8I-r5iCwHHoisFPwQjm45F3U-a9XRqwNgic9rrjOUYpDwyhu5HkVcVMjKlWxEohyVAwMRUBqSmI-ThMg0saEO5GhskN',
+    img('obra-casa-barrancas.jpg'),
   obra03MuseoSur:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDfSQ7rwaF0UPbpHyPlSGiDHpln6_SOvjRNJo5U_4vK0D2ciGx98bQkCfPMa5n6HZA59_8F0nb7q6M0mVEvFb-pB7GOg7q44r_hDq41SkzFYEyJgDIExvEbSgHeqGQaOcehktonVnAHghNMt6TQeQLfZAP65y-x8Rf1yWctw2Tmaz6KxJekMKuFCWrmeV74932YKu4TGYlIZB75ZWFoy6Ax5sYDccDARQICvfZrp9_Snxevj8roElVy9C4C',
+    img('obra-museo-del-sur.jpg'),
   obra04ParqueHumedal:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCvl8bHLtmXMS6T84M-qavMoKWz7RsvC61nNlIRi3TP3qfbgF-Vz6ovUZ_vRatsf_0_KRVoAenk6v-IdEVGKsrLMernVbRJHDkjXIGo0h3UDIug8ty1xQbFOKiw0aX2BX-1vAWNzyEf4yc5CjHqq7PLvvhbvJdCrX2OOmOSgwtJzlLY80UadNTN4L4S1PlfRrT43F90L60z7oYKR3BUt-Xf62TlCMW5vk2dTw9cm0FBZMulkeMfsElmcpPleymLcJw',
+    img('obra-pasarela-humedal.jpg'),
   obra05TorrePalermo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDLnnHx494Dsb_mcZlOGpLUSGM1HEocIXHzJO4iv2o7EXdH-Pb6zqn3uo8PwmlaQHsMAadk5rbBQEVkr5Z5LFeVhf9ZpRXQptjOQQi25ZdX3TSogXmLS8gCpOxURX09TJXUG7RceplO5pkU5v_nJDCbNgWgLoQx6ejKq9lJnNezkgrGZSXFwPi_OvkLJNcuhX1hq2NnFu7Rn3kkwkI_iTRuWzjhTyLNBRXriklDkBK_mHY-7I-9ND7pLs2LS2kk_A',
+    img('obra-edificio-gorriti.jpg'),
   obra06CapillaPampa:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBGdNjx6h-hsxZ1F3CMAx51oBX5VKwNNo5XKjzrDD3bTRTr7ne0XORPruN2elRnmf1sILmYrMboNxVujNU6yOl_a1tZ872cvHDnQKjL3ZeSYEwMbLnPk0XOCyFnLLjo447OtKzMFWxcFH1yP4k4ZBIMVAALSgB-RU3zpgeZR12fFFOdrjL_FshoPEYpbjGaFY_RoBClofjivjvAgdXLezXXADK-f0aw1KncDFW6zxym_z-YELJAk-pa_AALKCWA',
+    img('obra-oratorio-pampa.jpg'),
   deltaGal01Living:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB9fSb1G4GHBdgpufUa_Qt36hsVsuiNzJb4t541OT3EvR496A0Ew8MhJwo-OK93NnpdsYI5Jk-0sm2fiZlFeND53ZngHHjwB12uZyENcdv6U01YZ88Dc9WsRk0RbIs-9IwkpOmjnRKCylW3NMR3B16VPOFWF-9BSs2NidwR6N8Jog_7X6ZZFjtkNlUSTaVwsjzFFvKwZFNgi5tXFslZWOA8fRJ_wXw1rXpA8vUA3vmBzJiK3Bd2mZoXR871cVE',
+    img('delta-living.jpg'),
   deltaGal02Escalera:
-    'https://lh3.googleusercontent.com/aida/ALJJyrBbr_scI6EagAs4pPkTC40p3EuCPhaK7Q5ZPCuXvJVh7s_47r5WcQ8ww-A6nGT3Dgr4_wIZOVnU6aDfdI_8LBXK8WHlbcB5SJUtxrRkxKaD1iqpmoGnIP5iHF7YJvZdqlukGR03kpeXt11iantyieS82cePdTmkKC-ECb6Taxo2P_67kWaw7jDIuPLN8P_fYggUMtIb4787wKHoOhGC_buMDceIrqNE6YI8-0cMVM35Budwg1kejIi8PjxRzuNp',
+    img('delta-escalera.jpg'),
   deltaGal03Muelle:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAMpCs1s90ZOILB5gQaquMEYG6b3jHslBVQIxWDvqHQoqRBq6cn6Nc94A2y9JaBOuvr0qGS0drfbdfSXdo2ID6YkaaNv1BMBmZ7vzQrsYz1DRX7p_3hgMn_MW_CFpl-e0jJlTB6kMwn1Rb691_vD0epnZPDJac5b18xR48fpRMw8CSYmCnzuPhqGmCyp1Ulpq2bWbapBGRW9kLJxVbKpRElaCVSRTWoiLVrBcEhKmxZld56w6ZvRrRdMT9nw8g',
+    img('delta-muelle.jpg'),
   deltaGal04Patio:
-    'https://lh3.googleusercontent.com/aida/ALJJyrC7UhKSRmb1oqBwXZCX-kl_ZgQ3wTMD4GBZ_z0cNCqq1gXmcwSb5vcBIiw0fK1uD7yWfLLBd3CUC1kOjpKD_0XOtNQkEkb-S9xK6ADY1d4vRO7AdakLwKSkUBMT51CghY-jvzmWXHXIVrqyOlRBgh3argl2h7j1DpAjyidEx34qE_YQOj1A8x0JACk04a00UbowrK9Dp0Z5CprZFFvcrbRUzx9jiR2fBylqjkGmY_SzMFRr8m9ubYK8YBXZ',
+    img('delta-patio.jpg'),
   team01Mateo:
-    'https://lh3.googleusercontent.com/aida/ALJJyrCV51tiQOSWjzeqsmQDIgriNBVoQdxkzq1TbCnHlOvrYH0nCr6-Jt_uQkFCe-BvJzrzylv3rQ62NoXTt89Ml4U7hr5myqRTj0FGKWvq23EGfnrKWaaT0r-HFQYfQIWgoRw0OiBKZikGkL-PNOmjjJawd8WKk7WWuC3jaxTJj4BVrUtqXTRYcK3q_whV-POUGNylgNprNoo_T5e8Ubf_IcxEZntH21FzBbmCVSUcHHxcYXldsKgQLQ',
+    img('equipo-mateo-villalba.jpg'),
   team02Lucia:
-    'https://lh3.googleusercontent.com/aida/ALJJyrD5hXAxSrEhO2BONRSbZ4-XdOmlTKQCZmywBNYAEDGHqbxif0EbOvADoDzIa2j3eeVwRikd25rbh7egBA8Y8ldn8FZjI6wgMb5DRIwBnb4QX_SNNlT5DC1XemmRz9fqs9sw0bMSJaW8tz-AtaZD59qHg-y3DXYZTau5nGnnb0d_lk_-vkl96ck7YjIdhgI6lgqaGzSuwJ9ctOGM_SlOQP4qnDTpbJuuVQnFTdrXoGHg--0yGD6mpw',
+    img('equipo-lucia-fernandez.jpg'),
   team03Santiago:
-    'https://lh3.googleusercontent.com/aida/ALJJyrB6TCKX1q9KomaJN2j9arjZJAAF3E2XFQ3SrcpTccyafJwFSgqW-DKwcE11XTSep0mi1IJkVp_rOt6JQp7DE-b_TwwkM-V_I2F4nfgrA5FkNxbriWPnqXRpiMJbIHFn7MXnvtYijFymnYHh7Fsx8uzjSEXl1YB_RWSLPr1PeLnZHvmKA4sAGCcu-H4-CoiSO9QU2l8oNfMvWkcqrQQ0ZMHRZcyWKYW7gTIDme7c18mOGLSZAR9PzsfU_3M',
+    img('equipo-santiago-pereyra.jpg'),
   team04Camila:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDgGtS5_0wR2V0Z9yTOKvyoetOVJEGYFiwY6DmKXXqiqLvP3kFgzShBXUp0L_nNafk4x6OlPxmD6ErRbIwEmHnC3coPDYcfeKScwWTFdeavyFJ_exLdSGwGTeM4oBrUeN5_RK6Qsa_AhfNB9RkGkQo9Or6ksaiotewBeuG_yA4vvbQZlw6iIs8lmJRg1PWoElWuVHISvvrllp0e-TLbZFtFxqPE5kk1qxH66qC2n1owSkpcuLkrwp8P',
+    img('equipo-camila-dominguez.jpg'),
 };
 
 export const HERO_PROJECT_SLUG = 'casa-en-el-delta';
