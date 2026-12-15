@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArchitecturalImage } from '../components/ArchitecturalImage';
 import { CASE_STUDIES, GalleryItem, Language, UI_COPY } from '../data/volumenData';
+import { useModal } from '../lib/useModal';
 import { NotFoundView } from './NotFoundView';
 
 interface CaseStudyViewProps {
@@ -18,16 +19,9 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
     setLightboxItem(null);
   }, [slug]);
 
-  useEffect(() => {
-    if (!lightboxItem) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLightboxItem(null);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxItem]);
+  const lightboxRef = useRef<HTMLDivElement>(null);
+  const closeLightbox = useCallback(() => setLightboxItem(null), []);
+  useModal(lightboxItem !== null, closeLightbox, lightboxRef);
 
   if (!project) {
     return <NotFoundView lang={lang} />;
@@ -309,12 +303,14 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
       {/* LIGHTBOX MODAL */}
       {lightboxItem && (
         <div
+          ref={lightboxRef}
           role="dialog"
           aria-modal="true"
+          tabIndex={-1}
           aria-label={lightboxItem.caption[lang]}
           data-lenis-prevent
           onClick={() => setLightboxItem(null)}
-          className="fixed inset-0 z-50 bg-graphite/95 flex flex-col justify-between p-md md:p-xl"
+          className="keep-amber fixed inset-0 z-50 bg-graphite/95 flex flex-col justify-between p-md md:p-xl"
         >
           <div
             className="flex items-center justify-between gap-md border-b border-dark-outline-strong pb-md"

@@ -32,6 +32,8 @@ export interface Engine {
   scrollTo(target: number | HTMLElement, options?: { immediate?: boolean }): void;
   scan(options: ScanOptions): () => void;
   onLangChange(): void;
+  /** Pausa/reanuda el scroll suave (modales abiertos). */
+  setLocked(locked: boolean): void;
   stats(): { triggers: number; splits: number; lenis: boolean };
   destroy(): void;
 }
@@ -170,13 +172,17 @@ export function createEngine(): Engine {
           const clone = el.cloneNode(true) as HTMLElement;
           clone.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
           const label = (clone.textContent ?? '').replace(/\s+/g, ' ').trim();
+          // aria-label solo es válido en titulares; en un <p> sería una violación (aria-prohibited-attr),
+          // así que ahí el texto de las líneas queda expuesto tal cual.
+          const isHeading = /^H[1-6]$/.test(el.tagName);
           const split = SplitText.create(el, {
+            aria: isHeading ? 'auto' : 'none',
             type: 'lines',
             mask: 'lines',
             linesClass: 'm-line',
             autoSplit: true,
             onSplit(self) {
-              el.setAttribute('aria-label', label);
+              if (isHeading) el.setAttribute('aria-label', label);
               self.masks.forEach((m) => {
                 const mask = m as HTMLElement;
                 mask.style.paddingBlock = MASK_PAD;
@@ -317,6 +323,10 @@ export function createEngine(): Engine {
       scheduleRefresh();
     },
 
+    setLocked(locked) {
+      if (locked) lenis.stop();
+      else lenis.start();
+    },
     stats() {
       return { triggers: ScrollTrigger.getAll().length, splits: splits.size, lenis: true };
     },

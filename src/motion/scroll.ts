@@ -40,6 +40,16 @@ export function scrollToElement(el: HTMLElement | null, options: ScrollOptions =
   el.scrollIntoView({ behavior: nativeBehavior(options.immediate), block: 'start' });
 }
 
+let lockCount = 0;
+
+/** Bloquea el scroll de fondo (modales). Admite varios bloqueos anidados. */
+export function lockScroll(locked: boolean): void {
+  lockCount = Math.max(0, lockCount + (locked ? 1 : -1));
+  const on = lockCount > 0;
+  document.documentElement.style.overflow = on ? 'hidden' : '';
+  engine?.setLocked(on);
+}
+
 export function scrollToId(id: string, options: ScrollOptions = {}): void {
   const el = document.getElementById(id);
   if (el) {

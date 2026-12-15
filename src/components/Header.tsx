@@ -1,6 +1,15 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Language, UI_COPY } from '../data/volumenData';
+import { useModal } from '../lib/useModal';
+
+// Íconos propios (SVG en línea): evitan cargar la fuente Material Symbols desde Google.
+function Icon({ name }: { name: 'light_mode' | 'dark_mode' | 'menu' }) {
+  const common = { width: '1em', height: '1em', viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true, focusable: false, className: 'inline-block align-middle shrink-0' };
+  if (name === 'menu') return (<svg {...common}><path d="M4 7h16M4 12h16M4 17h16" /></svg>);
+  if (name === 'dark_mode') return (<svg {...common}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>);
+  return (<svg {...common}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>);
+}
 
 interface HeaderProps {
   lang: Language;
@@ -48,16 +57,9 @@ export function Header({
     setMobileMenuOpen(false);
   }, [location.pathname, location.key]);
 
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen]);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const closeMenu = useCallback(() => setMobileMenuOpen(false), []);
+  useModal(mobileMenuOpen, closeMenu, menuRef);
 
   return (
     <>
@@ -146,8 +148,8 @@ export function Header({
               aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               className="inline-flex items-center justify-center bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface p-sm border border-light-outline-strong dark:border-dark-outline-strong transition-colors duration-state-change hover:border-amber hover:text-amber min-w-11 min-h-11 lg:min-w-0 lg:min-h-0 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                {isDark ? 'light_mode' : 'dark_mode'}
+              <span className="text-body-lg inline-flex" aria-hidden="true">
+                <Icon name={isDark ? 'light_mode' : 'dark_mode'} />
               </span>
             </button>
 
@@ -168,8 +170,8 @@ export function Header({
               aria-controls="mobile-menu"
               className="lg:hidden inline-flex items-center gap-xs bg-amber text-on-amber px-md py-sm border border-amber font-label text-label-md uppercase min-h-11 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
-                menu
+              <span className="text-body-lg inline-flex" aria-hidden="true">
+                <Icon name="menu" />
               </span>
               <span>{UI_COPY.nav.menu[lang]}</span>
             </button>
@@ -181,6 +183,8 @@ export function Header({
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
+          ref={menuRef}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           data-lenis-prevent

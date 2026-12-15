@@ -1,2 +1,2 @@
 export { MotionController } from './MotionController';
-export { scrollToElement, scrollToId, scrollToTop } from './scroll';
+export { scrollToElement, scrollToId, scrollToTop, lockScroll } from './scroll';

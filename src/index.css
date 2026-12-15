@@ -14,16 +14,16 @@
   }
 }
 
-.material-symbols-outlined {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  line-height: 1 !important;
-  box-sizing: content-box;
-  overflow: hidden;
-  white-space: nowrap;
-  direction: ltr;
-  vertical-align: middle;
+/* Texto ámbar en tema claro: #FFB020 sobre #EDE9E0 da 1.5:1; se usa el token amber-ink (≥ 4.5:1).
+   Los fondos oscuros dentro del tema claro (lightbox) llevan .keep-amber y conservan el ámbar original. */
+html:not(.dark) .text-amber,
+html:not(.dark) .hover\:text-amber:hover,
+html:not(.dark) .group:hover .group-hover\:text-amber {
+  color: theme('colors.amber-ink');
+}
+html:not(.dark) .keep-amber .text-amber,
+html:not(.dark) .keep-amber .hover\:text-amber:hover {
+  color: theme('colors.amber');
 }
 
 details > summary::-webkit-details-marker {

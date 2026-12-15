@@ -6,6 +6,8 @@ export default {
     extend: {
       colors: {
         amber: '#FFB020',
+        // Ámbar oscuro SOLO para texto sobre fondos claros (contraste ≥ 4.5:1). El tema oscuro no cambia.
+        'amber-ink': '#845300',
         'on-amber': '#14130F',
         graphite: '#14130F',
         bone: '#EDE9E0',

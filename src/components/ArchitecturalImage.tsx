@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface ArchitecturalImageProps {
   src: string;
@@ -17,6 +17,11 @@ export function ArchitecturalImage({
   parallax = false,
 }: ArchitecturalImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  // El fallback no debe quedar pegado cuando cambia la imagen (otra obra, otra foto).
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError) {
     return (
