@@ -154,6 +154,7 @@ export function Header({
             <Link
               to="/"
               state={{ scrollTo: 'contacto' }}
+              data-m-magnetic
               className="hidden lg:inline-flex items-center gap-sm bg-amber text-on-amber px-md py-sm border border-amber font-label text-label-md uppercase transition-colors duration-state-change hover:bg-light-on-surface hover:text-light-surface dark:hover:bg-bone dark:hover:text-graphite hover:border-light-on-surface dark:hover:border-bone whitespace-nowrap shrink-0"
             >
               <span>{UI_COPY.nav.startProject[lang]}</span>
@@ -182,6 +183,7 @@ export function Header({
           id="mobile-menu"
           role="dialog"
           aria-modal="true"
+          data-lenis-prevent
           aria-label="Menú móvil"
           className="fixed inset-0 z-50 bg-light-surface dark:bg-dark-surface flex flex-col justify-between p-md overflow-y-auto"
         >

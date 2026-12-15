@@ -30,7 +30,7 @@ export function StudioView({ lang }: StudioViewProps) {
           </span>
         </div>
 
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface mb-2xl text-balance">
+        <h1 key={lang} data-m-title className="title-fit [--fit:13] font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface mb-2xl text-balance">
           {UI_COPY.studioPage.titleLine1[lang]}
           <br />
           {UI_COPY.studioPage.titleLine2[lang]}
@@ -42,7 +42,8 @@ export function StudioView({ lang }: StudioViewProps) {
               {UI_COPY.studioPage.storyLabel[lang]}
             </span>
           </div>
-          <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-xl">
+          <div data-m-reveal
+            className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-xl">
             <p className="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
               {UI_COPY.studioPage.storyLeft[lang]}
             </p>
@@ -71,6 +72,7 @@ export function StudioView({ lang }: StudioViewProps) {
           {TEAM_MEMBERS.map((member) => (
             <article
               key={member.number}
+              data-m-reveal
               className="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-md"
             >
               <div className="aspect-[3/4] overflow-hidden bg-light-surface-container dark:bg-dark-surface-container">
@@ -117,6 +119,7 @@ export function StudioView({ lang }: StudioViewProps) {
             return (
               <div
                 key={`${award.year}-${award.title.es}`}
+                data-m-reveal
                 className="grid grid-cols-1 md:grid-cols-12 gap-md py-lg border-b border-light-outline-strong dark:border-dark-outline-strong items-center"
               >
                 <span className="md:col-span-2 font-label text-label-md text-amber tabular-nums">

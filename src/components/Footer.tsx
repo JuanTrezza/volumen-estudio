@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Language, UI_COPY } from '../data/volumenData';
+import { scrollToTop } from '../motion';
 
 interface FooterProps {
   lang: Language;
@@ -8,10 +9,6 @@ interface FooterProps {
 export function Footer({ lang }: FooterProps) {
   const location = useLocation();
   const isStudio = location.pathname === '/estudio';
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <footer className="relative z-10 border-t border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface overflow-hidden">
@@ -66,7 +63,7 @@ export function Footer({ lang }: FooterProps) {
           </Link>
           <button
             type="button"
-            onClick={scrollToTop}
+            onClick={() => scrollToTop()}
             className="font-label text-label-sm uppercase text-amber hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap cursor-pointer"
           >
             {UI_COPY.footer.backToTop[lang]}

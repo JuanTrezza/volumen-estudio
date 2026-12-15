@@ -3,8 +3,6 @@ import {
   HashRouter,
   Route,
   Routes,
-  useLocation,
-  useNavigationType,
 } from 'react-router-dom';
 import { BlueprintGridOverlay } from './components/BlueprintGridOverlay';
 import { Footer } from './components/Footer';
@@ -14,37 +12,7 @@ import { CaseStudyView } from './views/CaseStudyView';
 import { HomeView } from './views/HomeView';
 import { NotFoundView } from './views/NotFoundView';
 import { StudioView } from './views/StudioView';
-
-interface RouteLocationState {
-  scrollTo?: string;
-}
-
-function ScrollManager() {
-  const { pathname, state, key } = useLocation();
-  const navigationType = useNavigationType();
-
-  useEffect(() => {
-    const scrollTarget = (state as RouteLocationState | null)?.scrollTo;
-
-    if (navigationType === 'POP' || !scrollTarget) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      const targetEl = document.getElementById(scrollTarget);
-      if (targetEl) {
-        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      }
-    }, 50);
-
-    return () => window.clearTimeout(timer);
-  }, [pathname, state, key, navigationType]);
-
-  return null;
-}
+import { MotionController, scrollToElement } from './motion';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('es');
@@ -66,14 +34,14 @@ export default function App() {
   const handleSkipToMain = () => {
     const mainEl = document.getElementById('main-content');
     if (mainEl) {
-      mainEl.focus();
-      mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      mainEl.focus({ preventScroll: true });
+      scrollToElement(mainEl);
     }
   };
 
   return (
     <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <ScrollManager />
+      <MotionController lang={lang} />
       <div className="relative min-h-screen w-full overflow-x-hidden bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
         {/* Accessible Skip-Link Button (safe with HashRouter) */}
         <button

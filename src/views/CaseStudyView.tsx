@@ -36,7 +36,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
   const nextProject = CASE_STUDIES[project.nextSlug] || CASE_STUDIES['pabellon-ribera'];
 
   return (
-    <main id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
+    <main key={slug} id="main-content" tabIndex={-1} className="relative z-10 focus:outline-none">
       {/* CASE STUDY HERO */}
       <section className="mx-auto max-w-7xl px-md md:px-page-x pt-2xl pb-2xl border-b border-light-outline-strong dark:border-dark-outline-strong">
         <div className="flex items-center justify-between gap-md mb-lg">
@@ -52,7 +52,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           </span>
         </div>
 
-        <h1 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface mb-xl text-balance">
+        <h1 key={lang} data-m-title className="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface mb-xl text-balance">
           {project.title[lang]}
         </h1>
 
@@ -60,6 +60,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           <div className="aspect-[16/9] w-full overflow-hidden">
             <ArchitecturalImage
               src={project.heroImage}
+              parallax
               alt={project.heroAlt}
               className="w-full h-full object-cover"
               fallbackLabel={project.title[lang]}
@@ -85,7 +86,8 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-light-outline-strong dark:border-dark-outline-strong">
+        <div data-m-reveal
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-light-outline-strong dark:border-dark-outline-strong">
           <div className="p-lg border-r border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-xs">
             <span className="font-label text-label-sm uppercase text-amber">
               {UI_COPY.caseStudy.client[lang]}
@@ -154,7 +156,8 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2xl">
+        <div data-m-reveal
+          className="grid grid-cols-1 md:grid-cols-2 gap-2xl">
           <p className="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface text-pretty">
             {project.narrativeLeft[lang]}
           </p>
@@ -182,6 +185,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           {project.gallery.map((item, idx) => (
             <figure
               key={`${project.slug}-gal-${idx}`}
+              data-m-reveal
               className={`${item.spanClass} border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container flex flex-col justify-between`}
             >
               <button
@@ -219,7 +223,8 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           </span>
         </div>
 
-        <div className="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container p-md md:p-xl">
+        <div data-m-reveal
+          className="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container p-md md:p-xl">
           <svg
             viewBox="0 0 1120 420"
             className="w-full h-auto text-light-on-surface dark:text-dark-on-surface"
@@ -271,7 +276,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
       {/* PULL QUOTE IN AMBER */}
       <section className="mx-auto max-w-7xl px-md md:px-page-x py-4xl border-b border-light-outline-strong dark:border-dark-outline-strong">
         <blockquote className="max-w-5xl">
-          <p className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-amber text-balance">
+          <p key={lang} data-m-title className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-amber text-balance">
             {project.quote[lang]}
           </p>
           <footer className="mt-lg font-label text-label-md uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -287,12 +292,13 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
             <span className="block font-label text-label-sm uppercase text-amber mb-xs">
               {UI_COPY.caseStudy.nextProject[lang]}
             </span>
-            <h2 className="font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface">
+            <h2 key={lang} data-m-title className="font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface">
               {nextProject.title[lang]}
             </h2>
           </div>
           <Link
             to={`/obras/${nextProject.slug}`}
+            data-m-magnetic
             className="inline-flex items-center gap-sm bg-amber text-on-amber px-lg py-md border border-amber font-label text-label-md uppercase transition-colors duration-state-change hover:bg-light-on-surface hover:text-light-surface dark:hover:bg-bone dark:hover:text-graphite"
           >
             <span>{UI_COPY.caseStudy.nextProjectBtn[lang]}</span>
@@ -306,6 +312,7 @@ export function CaseStudyView({ lang }: CaseStudyViewProps) {
           role="dialog"
           aria-modal="true"
           aria-label={lightboxItem.caption[lang]}
+          data-lenis-prevent
           onClick={() => setLightboxItem(null)}
           className="fixed inset-0 z-50 bg-graphite/95 flex flex-col justify-between p-md md:p-xl"
         >

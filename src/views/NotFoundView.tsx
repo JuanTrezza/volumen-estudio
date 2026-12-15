@@ -22,13 +22,13 @@ export function NotFoundView({ lang }: NotFoundViewProps) {
         </div>
 
         <div className="border-t border-b border-light-outline-strong dark:border-dark-outline-strong py-3xl grid grid-cols-1 lg:grid-cols-12 gap-xl items-end">
-          <div className="lg:col-span-4">
-            <span className="font-display font-extrabold metric-giant text-amber tabular-nums block">
+          <div className="lg:col-span-5 min-w-0">
+            <span className="font-display font-extrabold metric-giant text-amber tabular-nums block whitespace-nowrap">
               404
             </span>
           </div>
-          <div className="lg:col-span-8 flex flex-col gap-lg">
-            <h1 className="font-display text-display-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
+          <div className="lg:col-span-7 min-w-0 flex flex-col gap-lg">
+            <h1 key={lang} data-m-title className="title-fit-mobile font-display text-display-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
               {UI_COPY.notFound.title[lang]}
             </h1>
             <p className="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted max-w-prose text-pretty">
@@ -37,12 +37,14 @@ export function NotFoundView({ lang }: NotFoundViewProps) {
             <div className="flex flex-wrap items-center gap-md pt-sm">
               <Link
                 to="/"
+                data-m-magnetic
                 className="inline-flex items-center gap-sm bg-amber text-on-amber px-lg py-sm border border-amber font-label text-label-md uppercase transition-colors duration-state-change hover:bg-light-on-surface hover:text-light-surface dark:hover:bg-bone dark:hover:text-graphite"
               >
                 {UI_COPY.notFound.backHome[lang]}
               </Link>
               <Link
                 to="/estudio"
+                data-m-magnetic
                 className="inline-flex items-center gap-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface px-lg py-sm border border-light-outline-strong dark:border-dark-outline-strong font-label text-label-md uppercase transition-colors duration-state-change hover:border-amber hover:text-amber"
               >
                 {UI_COPY.notFound.viewStudio[lang]}
@@ -62,6 +64,8 @@ export function NotFoundView({ lang }: NotFoundViewProps) {
                 <Link
                   key={slug}
                   to={`/obras/${slug}`}
+                  data-m-reveal
+                  data-cursor={UI_COPY.sections.view[lang]}
                   className="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex items-center justify-between gap-sm hover:border-amber transition-colors duration-state-change group"
                 >
                   <div>

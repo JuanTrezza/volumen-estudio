@@ -87,8 +87,94 @@ html:not(.dark) .text-outline-bone {
   color: transparent;
 }
 
+/* La palabra más larga del título de la 404 ("ENCONTRADA") no entra a 30px en pantallas angostas. */
+@media (max-width: 767px) {
+  .title-fit-mobile {
+    font-size: clamp(22px, calc((100vw - 32px) / 12.6), 30px);
+  }
+}
+
 .metric-giant {
   font-size: clamp(72px, 11vw, 152px);
   line-height: 0.88;
   letter-spacing: -0.04em;
+}
+
+/* Ajustes de tamaño fluido: palabras que no entraban en pantallas angostas (antes se recortaban
+   en silencio por el overflow-x-hidden del contenedor raíz). Solo actúan donde hace falta. */
+
+/* Banda de métricas: "48.000" mide ≈5,4 em y la celda es todo el ancho (móvil) o la mitad (md+). */
+.metric-fit {
+  font-size: clamp(40px, calc((100vw - 32px) / 5.5), 152px);
+}
+@media (min-width: 768px) {
+  .metric-fit {
+    font-size: clamp(40px, calc((50vw - 64px) / 5.5), 152px);
+  }
+}
+
+/* Titulares display con una palabra larga (--fit = ancho de la palabra en em). */
+@media (max-width: 767px) {
+  .title-fit {
+    font-size: clamp(20px, calc((100vw - 32px) / var(--fit, 12.6)), 30px);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* doble clase: Tailwind emite md:text-display-lg al final del CSS y le ganaría a esta regla */
+  .title-fit.title-fit {
+    font-size: min(64px, calc((100vw - 64px) / var(--fit, 12.6)));
+  }
+}
+
+/* ---------- Movimiento (ver src/motion) ---------- */
+
+/* Las imágenes usan las propiedades individuales scale/translate (que se componen con el
+   transform de los hover de Tailwind). Las variables las anima el motor de movimiento. */
+[data-m-img] {
+  scale: var(--m-sc, 1);
+  translate: 0 var(--m-py, 0%);
+}
+
+/* Marquee de obras: se pausa con el puntero o con el foco de teclado. */
+.animate-marquee-slow:hover,
+.animate-marquee-slow:focus-within {
+  animation-play-state: paused;
+}
+
+/* Cursor personalizado: el módulo solo se carga con puntero fino y sin reduced-motion. */
+.m-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
+  background: #ffb020;
+  color: #14130f;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  will-change: transform;
+}
+
+html.m-cursor-on [data-cursor] {
+  cursor: none;
+}
+
+/* Con el cursor personalizado, la etiqueta VER ya la muestra el cursor. */
+html.m-cursor-on .m-view-badge {
+  display: none;
+}
+
+/* Guard anti-parpadeo mientras carga el módulo de movimiento (ver index.html). */
+html.m-pending [data-m-title],
+html.m-pending [data-m-reveal] {
+  opacity: 0;
 }

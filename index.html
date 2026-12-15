@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="dark scroll-smooth">
+<html lang="es" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,6 +23,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   </head>
   <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-amber selection:text-on-amber">
+    <script>
+      // Guard anti-parpadeo: oculta títulos/bloques con animación hasta que cargue el módulo de movimiento.
+      // No se activa con prefers-reduced-motion y se libera solo a los 3 s si algo falla.
+      (function () {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var d = document.documentElement;
+        d.classList.add('m-pending');
+        setTimeout(function () { d.classList.remove('m-pending'); }, 3000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

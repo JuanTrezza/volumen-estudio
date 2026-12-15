@@ -5,6 +5,8 @@ interface ArchitecturalImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  /** Parallax leve al hacer scroll (solo heroes). */
+  parallax?: boolean;
 }
 
 export function ArchitecturalImage({
@@ -12,6 +14,7 @@ export function ArchitecturalImage({
   alt,
   className = 'w-full h-full object-cover',
   fallbackLabel,
+  parallax = false,
 }: ArchitecturalImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -34,6 +37,8 @@ export function ArchitecturalImage({
     <img
       src={src}
       alt={alt}
+      data-m-img
+      data-m-parallax={parallax ? '' : undefined}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

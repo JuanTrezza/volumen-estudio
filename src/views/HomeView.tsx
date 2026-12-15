@@ -108,7 +108,7 @@ export function HomeView({ lang }: HomeViewProps) {
         {/* Monumental Headline */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg mb-xl items-end">
           <div className="lg:col-span-9">
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
+            <h1 key={lang} data-m-title className="title-fit [--fit:13.7] font-display text-display-lg-mobile md:text-display-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance">
               {UI_COPY.hero.titleLine1[lang]}
               <br />
               {UI_COPY.hero.titleLine2[lang]}
@@ -131,17 +131,19 @@ export function HomeView({ lang }: HomeViewProps) {
         {/* Full-Bleed Architectural Photograph with Figure Caption */}
         <Link
           to={`/obras/${HERO_PROJECT_SLUG}`}
+          data-cursor={UI_COPY.sections.view[lang]}
           className="group block w-full text-left border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface-container dark:bg-dark-surface-container hover:border-amber transition-colors duration-state-change"
         >
           <figure>
             <div className="relative aspect-[16/9] w-full overflow-hidden">
               <ArchitecturalImage
                 src={heroProject.heroImage}
+                parallax
                 alt={heroProject.heroAlt}
                 className="w-full h-full object-cover transition-transform duration-image-reveal group-hover:scale-[1.02]"
                 fallbackLabel={heroProject.title[lang]}
               />
-              <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute inset-0 flex items-center justify-center">
+              <div className="m-view-badge pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute inset-0 flex items-center justify-center">
                 <span className="w-16 h-16 rounded-full bg-amber text-on-amber flex items-center justify-center font-label text-label-md uppercase">
                   {UI_COPY.sections.view[lang]}
                 </span>
@@ -164,7 +166,8 @@ export function HomeView({ lang }: HomeViewProps) {
         id="obras"
         className="mx-auto max-w-7xl px-md md:px-page-x py-3xl border-b border-light-outline-strong dark:border-dark-outline-strong"
       >
-        <div className="flex flex-wrap items-center justify-between gap-md mb-2xl">
+        <div data-m-reveal
+          className="flex flex-wrap items-center justify-between gap-md mb-2xl">
           <div className="flex items-center gap-md">
             <span className="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true" />
             <h2 className="font-label text-label-md uppercase text-amber tabular-nums">
@@ -184,6 +187,8 @@ export function HomeView({ lang }: HomeViewProps) {
               <Link
                 key={slug}
                 to={`/obras/${slug}`}
+                data-m-reveal
+                data-cursor={UI_COPY.sections.view[lang]}
                 className={`group ${work.cardColSpanClass || 'lg:col-span-6'} flex flex-col justify-between text-left bg-light-surface dark:bg-dark-surface border border-light-outline-strong dark:border-dark-outline-strong p-md transition-colors duration-state-change hover:border-amber`}
               >
                 <div
@@ -197,7 +202,7 @@ export function HomeView({ lang }: HomeViewProps) {
                     className="w-full h-full object-cover transition-transform duration-image-reveal group-hover:scale-105"
                     fallbackLabel={work.title[lang]}
                   />
-                  <div className="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute inset-0 flex items-center justify-center">
+                  <div className="m-view-badge pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-state-change absolute inset-0 flex items-center justify-center">
                     <span className="w-16 h-16 rounded-full bg-amber text-on-amber flex items-center justify-center font-label text-label-md uppercase">
                       {UI_COPY.sections.view[lang]}
                     </span>
@@ -271,7 +276,8 @@ export function HomeView({ lang }: HomeViewProps) {
         id="estudio"
         className="mx-auto max-w-7xl px-md md:px-page-x py-4xl border-b border-light-outline-strong dark:border-dark-outline-strong"
       >
-        <div className="flex flex-wrap items-center justify-between gap-md mb-xl">
+        <div data-m-reveal
+          className="flex flex-wrap items-center justify-between gap-md mb-xl">
           <div className="flex items-center gap-md">
             <span className="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true" />
             <h2 className="font-label text-label-md uppercase text-amber">
@@ -286,7 +292,7 @@ export function HomeView({ lang }: HomeViewProps) {
           </Link>
         </div>
 
-        <p className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance max-w-6xl">
+        <p key={lang} data-m-title className="font-headline text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface text-balance max-w-6xl">
           {lang === 'es' ? (
             <>
               PROYECTAMOS <span className="text-amber">ESTRUCTURAS SILENCIOSAS</span> DONDE EL HORMIGÓN VISTO, LA LUZ NATURAL Y EL TERRITORIO DIALOGAN SIN ARTIFICIO. CADA OBRA ES UNA{' '}
@@ -314,7 +320,7 @@ export function HomeView({ lang }: HomeViewProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 border-t border-light-outline-strong dark:border-dark-outline-strong">
           <div className="py-3xl px-md md:px-page-x border-b md:border-r border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-md">
-            <span className="font-display font-extrabold metric-giant text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <span className="font-display font-extrabold metric-giant metric-fit text-light-on-surface dark:text-dark-on-surface tabular-nums" data-m-count="14">
               14
             </span>
             <span className="font-label text-label-md uppercase text-amber">
@@ -322,7 +328,7 @@ export function HomeView({ lang }: HomeViewProps) {
             </span>
           </div>
           <div className="py-3xl px-md md:px-page-x border-b border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-md">
-            <span className="font-display font-extrabold metric-giant text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <span className="font-display font-extrabold metric-giant metric-fit text-light-on-surface dark:text-dark-on-surface tabular-nums" data-m-count="62">
               62
             </span>
             <span className="font-label text-label-md uppercase text-amber">
@@ -330,7 +336,7 @@ export function HomeView({ lang }: HomeViewProps) {
             </span>
           </div>
           <div className="py-3xl px-md md:px-page-x border-b md:border-b-0 md:border-r border-light-outline-strong dark:border-dark-outline-strong flex flex-col gap-md">
-            <span className="font-display font-extrabold metric-giant text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <span className="font-display font-extrabold metric-giant metric-fit text-light-on-surface dark:text-dark-on-surface tabular-nums" data-m-count="9">
               9
             </span>
             <span className="font-label text-label-md uppercase text-amber">
@@ -338,7 +344,7 @@ export function HomeView({ lang }: HomeViewProps) {
             </span>
           </div>
           <div className="py-3xl px-md md:px-page-x flex flex-col gap-md">
-            <span className="font-display font-extrabold metric-giant text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <span className="font-display font-extrabold metric-giant metric-fit text-light-on-surface dark:text-dark-on-surface tabular-nums" data-m-count="48000">
               48.000
             </span>
             <span className="font-label text-label-md uppercase text-amber">
@@ -353,7 +359,8 @@ export function HomeView({ lang }: HomeViewProps) {
         id="capacidades"
         className="mx-auto max-w-7xl px-md md:px-page-x py-3xl border-b border-light-outline-strong dark:border-dark-outline-strong"
       >
-        <div className="flex flex-wrap items-center justify-between gap-md mb-xl">
+        <div data-m-reveal
+          className="flex flex-wrap items-center justify-between gap-md mb-xl">
           <div className="flex items-center gap-md">
             <span className="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true" />
             <h2 className="font-label text-label-md uppercase text-amber">
@@ -365,7 +372,7 @@ export function HomeView({ lang }: HomeViewProps) {
           </span>
         </div>
 
-        <div className="border-t border-light-outline-strong dark:border-dark-outline-strong">
+        <div data-m-reveal className="border-t border-light-outline-strong dark:border-dark-outline-strong">
           {CAPABILITIES.map((cap) => {
             const isOpen = !!openCapabilities[cap.number];
             return (
@@ -417,6 +424,7 @@ export function HomeView({ lang }: HomeViewProps) {
           {STUDIO_NODES.map((node) => (
             <div
               key={node.city}
+              data-m-reveal
               className="border border-light-outline-strong dark:border-dark-outline-strong bg-light-surface dark:bg-dark-surface p-md flex flex-col gap-sm"
             >
               <div className="flex items-center justify-between gap-sm">
@@ -444,7 +452,8 @@ export function HomeView({ lang }: HomeViewProps) {
         id="proceso"
         className="mx-auto max-w-7xl px-md md:px-page-x py-3xl border-b border-light-outline-strong dark:border-dark-outline-strong"
       >
-        <div className="flex flex-wrap items-center justify-between gap-md mb-2xl">
+        <div data-m-reveal
+          className="flex flex-wrap items-center justify-between gap-md mb-2xl">
           <div className="flex items-center gap-md">
             <span className="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true" />
             <h2 className="font-label text-label-md uppercase text-amber">
@@ -465,7 +474,7 @@ export function HomeView({ lang }: HomeViewProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-xl">
             {PROCESS_PHASES.map((phase) => (
-              <div key={phase.number} className="relative flex flex-col gap-md pt-xs">
+              <div key={phase.number} data-m-reveal className="relative flex flex-col gap-md pt-xs">
                 <div className="flex items-center gap-sm">
                   <span
                     className="w-2.5 h-2.5 rounded-full bg-amber inline-block relative z-10"
@@ -475,7 +484,7 @@ export function HomeView({ lang }: HomeViewProps) {
                     {phase.number}
                   </span>
                 </div>
-                <h3 className="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">
+                <h3 key={lang} data-m-title className="font-headline font-bold text-title-md uppercase text-light-on-surface dark:text-dark-on-surface">
                   {phase.title[lang]}
                 </h3>
                 <p className="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty">
@@ -492,7 +501,8 @@ export function HomeView({ lang }: HomeViewProps) {
         id="faq"
         className="mx-auto max-w-7xl px-md md:px-page-x py-3xl border-b border-light-outline-strong dark:border-dark-outline-strong"
       >
-        <div className="flex flex-wrap items-center justify-between gap-md mb-xl">
+        <div data-m-reveal
+          className="flex flex-wrap items-center justify-between gap-md mb-xl">
           <div className="flex items-center gap-md">
             <span className="blueprint-cross w-4 h-4 inline-block text-amber" aria-hidden="true" />
             <h2 className="font-label text-label-md uppercase text-amber">
@@ -504,7 +514,7 @@ export function HomeView({ lang }: HomeViewProps) {
           </span>
         </div>
 
-        <div className="border-t border-light-outline-strong dark:border-dark-outline-strong">
+        <div data-m-reveal className="border-t border-light-outline-strong dark:border-dark-outline-strong">
           {FAQS.map((faq) => {
             const isOpen = !!openFaqs[faq.number];
             return (
@@ -560,13 +570,15 @@ export function HomeView({ lang }: HomeViewProps) {
         {/* Giant Fictional Email as Headline */}
         <a
           href="mailto:estudio@volumen.example"
+          data-m-reveal
           className="block font-display text-headline-lg-mobile md:text-headline-lg uppercase text-light-on-surface dark:text-dark-on-surface hover:text-amber transition-colors duration-state-change mb-2xl break-all"
         >
           ESTUDIO@VOLUMEN.EXAMPLE
         </a>
 
         {/* Short Architectural Inquiry Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl border-t border-light-outline-strong dark:border-dark-outline-strong pt-2xl">
+        <div data-m-reveal
+          className="grid grid-cols-1 lg:grid-cols-12 gap-xl border-t border-light-outline-strong dark:border-dark-outline-strong pt-2xl">
           <div className="lg:col-span-4 flex flex-col gap-md">
             <span className="font-label text-label-md uppercase text-amber">
               {UI_COPY.sections.commissions[lang]}
@@ -674,6 +686,7 @@ export function HomeView({ lang }: HomeViewProps) {
               <div>
                 <button
                   type="submit"
+                  data-m-magnetic
                   className="inline-flex items-center gap-sm bg-amber text-on-amber px-lg py-sm border border-amber font-label text-label-md uppercase transition-colors duration-state-change hover:bg-light-on-surface hover:text-light-surface dark:hover:bg-bone dark:hover:text-graphite hover:border-light-on-surface dark:hover:border-bone cursor-pointer"
                 >
                   <span>{UI_COPY.sections.formSubmit[lang]}</span>
