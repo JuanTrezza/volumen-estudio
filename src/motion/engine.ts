@@ -34,7 +34,7 @@ export interface Engine {
   onLangChange(): void;
   /** Pausa/reanuda el scroll suave (modales abiertos). */
   setLocked(locked: boolean): void;
-  stats(): { triggers: number; splits: number; lenis: boolean };
+  stats(): { triggers: number; splits: number; lenis: boolean; scrolling: boolean };
   destroy(): void;
 }
 
@@ -75,7 +75,25 @@ export function createEngine(): Engine {
 
   return {
     scrollTo(target, options = {}) {
-      lenis.scrollTo(target, { immediate: !!options.immediate, force: true, duration: 1.2, offset: 0 });
+      const immediate = !!options.immediate;
+      // Lenis guarda el largo de la página (limit) y lo actualiza con un ResizeObserver. Tras cambiar de
+      // ruta ese valor puede ser el de la página anterior (más corta): el destino se recortaba a ese límite
+      // y el scroll quedaba a mitad de camino. Se recalcula siempre justo antes de desplazar.
+      lenis.resize();
+      const go = (retry: boolean) =>
+        lenis.scrollTo(target, {
+          immediate,
+          force: true,
+          duration: 1.2,
+          offset: 0,
+          onComplete: () => {
+            if (!retry || immediate || typeof target === 'number') return;
+            // Si el layout cambió mientras se desplazaba (imágenes, fuentes), se corrige una vez.
+            lenis.resize();
+            if (Math.abs(target.getBoundingClientRect().top) > 4 && lenis.scroll < lenis.limit - 1) go(false);
+          },
+        });
+      go(true);
     },
 
     scan({ transition }) {
@@ -328,7 +346,7 @@ export function createEngine(): Engine {
       else lenis.start();
     },
     stats() {
-      return { triggers: ScrollTrigger.getAll().length, splits: splits.size, lenis: true };
+      return { triggers: ScrollTrigger.getAll().length, splits: splits.size, lenis: true, scrolling: !!lenis.isScrolling };
     },
 
     destroy() {

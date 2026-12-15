@@ -28,6 +28,10 @@ interface MotionDebug {
   splits: number;
   lenis: boolean;
   reducedMotion: boolean;
+  /** true mientras Lenis desplaza (scroll programático o inercia). */
+  scrolling: boolean;
+  /** Cantidad de scrolls a sección disparados por navegación (para que los tests esperen a que ocurran). */
+  navScrolls: number;
 }
 
 /**
@@ -88,6 +92,8 @@ export function MotionController({ lang }: { lang: Language }) {
     };
   }, [reduced]);
 
+  const navScrolls = useRef(0);
+
   // 2. Scroll de cada navegación.
   useLayoutEffect(() => {
     const changed = lastPath.current !== location.pathname;
@@ -101,7 +107,10 @@ export function MotionController({ lang }: { lang: Language }) {
     }
     if (changed) scrollToTop({ immediate: true });
     // Si cambió la ruta se espera a que termine la transición de página.
-    const timer = window.setTimeout(() => scrollToId(target), changed ? 450 : 50);
+    const timer = window.setTimeout(() => {
+      scrollToId(target);
+      navScrolls.current += 1;
+    }, changed ? 450 : 50);
     return () => window.clearTimeout(timer);
   }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -152,6 +161,8 @@ export function MotionController({ lang }: { lang: Language }) {
           splits: stats?.splits ?? 0,
           lenis: stats?.lenis ?? false,
           reducedMotion: reduced,
+          scrolling: stats?.scrolling ?? false,
+          navScrolls: navScrolls.current,
         };
       },
     });

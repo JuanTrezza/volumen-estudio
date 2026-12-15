@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { go, PAGES, settle } from './helpers';
+import { expect, test } from './fixtures';
+import { afterSectionScroll, expectSectionReached, go, goDebug, PAGES, settle } from './helpers';
 
 type MotionStats = { triggers: number; splits: number; lenis: boolean; reducedMotion: boolean };
 const stats = (page: import('@playwright/test').Page) =>
@@ -39,11 +39,11 @@ test.describe('prefers-reduced-motion', () => {
   });
 
   test('la navegación y el scroll a secciones son instantáneos', async ({ page }) => {
-    await go(page);
-    await page.locator('header nav').first().getByRole('link', { name: 'PROCESO' }).click();
-    await page.waitForTimeout(200);
-    const top = await page.evaluate(() => Math.round(document.getElementById('proceso')!.getBoundingClientRect().top));
-    expect(top).toBeLessThan(200);
+    await goDebug(page);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(false);
+    await afterSectionScroll(page, () => page.locator('header nav').first().getByRole('link', { name: 'PROCESO' }).click());
+    // Sin Lenis el salto es nativo e instantáneo: ya terminó cuando el scroll de navegación se disparó.
+    await expectSectionReached(page, 'proceso');
   });
 });
 

@@ -72,3 +72,56 @@ export async function setLang(page: Page, lang: 'es' | 'en'): Promise<void> {
   }
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
 }
+
+type MotionDebug = { scrolling: boolean; navScrolls: number; lenis: boolean };
+const motion = (page: Page) => page.evaluate(() => (window as unknown as { __motion: MotionDebug }).__motion);
+
+/** Abre una ruta con ?debug-motion (expone el estado del scroll) y espera a que el motor esté listo. */
+export async function goDebug(page: Page, hash = ''): Promise<void> {
+  await page.goto(`./?debug-motion${hash}`);
+  await expect(page.locator('main#main-content')).toBeVisible();
+  await settle(page);
+  // El motor se carga diferido: se espera a que Lenis esté activo (salvo en reduced-motion).
+  const reduced = await page.evaluate(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!reduced) await expect.poll(async () => (await motion(page)).lenis).toBe(true);
+}
+
+/** Hace una acción que dispara un scroll a sección y espera, sin timeouts fijos, a que ese scroll ocurra y termine. */
+export async function afterSectionScroll(page: Page, action: () => Promise<void>): Promise<void> {
+  const before = (await motion(page)).navScrolls;
+  await action();
+  // 1. El scroll de la navegación se disparó (pasó el cambio de ruta y la transición).
+  await expect.poll(async () => (await motion(page)).navScrolls, { timeout: 20_000 }).toBeGreaterThan(before);
+  await scrollIdle(page);
+}
+
+/** Espera a que no haya scroll en curso: Lenis quieto y la posición idéntica en 8 frames seguidos. */
+export async function scrollIdle(page: Page): Promise<void> {
+  await page.waitForFunction(
+    () => {
+      const w = window as unknown as { __motion?: MotionDebug; __idle?: { y: number; n: number } };
+      const y = Math.round(window.scrollY * 10) / 10;
+      const st = (w.__idle ??= { y, n: 0 });
+      const quiet = !w.__motion?.scrolling && y === st.y;
+      st.n = quiet ? st.n + 1 : 0;
+      st.y = y;
+      return st.n >= 8;
+    },
+    undefined,
+    { polling: 'raf', timeout: 20_000 },
+  );
+}
+
+/**
+ * La sección quedó donde debe: arriba del viewport (< 200 px). Si la página llegó al final del scroll
+ * y no puede subir más, alcanza con que esté completamente a la vista.
+ */
+export async function expectSectionReached(page: Page, id: string): Promise<void> {
+  const r = await page.evaluate((i) => {
+    const top = document.getElementById(i)!.getBoundingClientRect().top;
+    const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+    return { top: Math.round(top), atBottom: remaining <= 40, vh: window.innerHeight };
+  }, id);
+  const ok = r.top >= -4 && (r.top < 200 || (r.atBottom && r.top < r.vh * 0.6));
+  expect(ok, `#${id} quedó a ${r.top}px del borde superior (final de página: ${r.atBottom})`).toBe(true);
+}
